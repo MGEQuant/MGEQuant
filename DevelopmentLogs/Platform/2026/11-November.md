@@ -1,8 +1,20 @@
 ---
 layout: default
-date: "2026-11-21"
+date: "2026-11-28"
 title: "Platform — November 2026"
 ---
+
+## November 28 — Website: clearer notices, a tidier footer, a calmer page
+
+Every research log now opens with a short note: results from tests on past data and from simulations are hypothetical, prepared with hindsight, and do not represent actual trading. Each chart video starts with a "Before you watch" card that says the same, and the weekly notes end with it. You should know what kind of number you are looking at before you read it.
+
+The foot of the site carries NinjaTrader's trademark notice. MGEQuant is independent: NinjaTrader does not own, endorse or approve anything here.
+
+The footer links are grouped under four headings: Research, MGE Labs, Company and Legal. The terms, privacy, refund and risk pages are one look away on every page. "Contact us" opens the help bubble at "Talk to a person", so you can copy our address without needing a mail program on your computer.
+
+The page background is quieter. The grid lines are gone, and the light theme is plain, so text is easier to read.
+
+In these logs, the newest entry is now at the top of each month.
 
 ## November 21 — Website: a person behind the help bubble, outside scripts blocked, plainer privacy words
 
