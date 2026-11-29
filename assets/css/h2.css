@@ -123,3 +123,7 @@ p a:not([class]), li a:not([class]), dd a:not([class]), td a:not([class]), figca
   .legal-toc a, .legal-links a, .labs-legal a, .nfeat .nread, .card > a { display: inline-flex; align-items: center; min-height: 44px; }
   input[type="checkbox"] { width: 24px; height: 24px; }
 }
+/* ---------- grouped footer (2026-11-28): list links are plain, underline only on hover/focus ---------- */
+.site-foot .fcol a, .site-foot .brand { text-decoration: none !important; border-bottom: 0 !important; }
+.site-foot .fcol a:hover, .site-foot .fcol a:focus-visible { text-decoration: underline !important; text-underline-offset: 0.18em; }
+@media (max-width: 640px) { .site-foot .fcol a { display: flex; justify-content: flex-start; min-width: 0; } }

@@ -220,6 +220,14 @@
     });
     closeBtn.addEventListener("click", close);
 
+    document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[data-mge-contact]") : null;
+      if (!a || !HUMAN_ON) return;
+      e.preventDefault();
+      open();
+      showHuman();
+    });
+
     showHome();
     document.body.appendChild(btn);
     document.body.appendChild(panel);
