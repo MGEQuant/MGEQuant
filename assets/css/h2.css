@@ -127,3 +127,11 @@ p a:not([class]), li a:not([class]), dd a:not([class]), td a:not([class]), figca
 .site-foot .fcol a, .site-foot .brand { text-decoration: none !important; border-bottom: 0 !important; }
 .site-foot .fcol a:hover, .site-foot .fcol a:focus-visible { text-decoration: underline !important; text-underline-offset: 0.18em; }
 @media (max-width: 640px) { .site-foot .fcol a { display: flex; justify-content: flex-start; min-width: 0; } }
+/* ---------- grouped footer, option B (2026-11-28): open columns, no box, more air ---------- */
+.site-foot .ftop { margin-bottom: 30px !important; }
+.site-foot .fgrid { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; gap: 30px 40px !important; }
+.site-foot .fh { font-size: 0.78rem !important; letter-spacing: 0.14em !important; text-transform: uppercase !important; margin: 0 0 16px !important; }
+.site-foot .fcol a { font-size: 0.92rem !important; line-height: 1.4; padding: 6px 0 !important; }
+.site-foot .tm-notice { margin: 30px 0 0 !important; padding-top: 18px; border-top: 1px solid var(--border); }
+@media (max-width: 760px) { .site-foot .fgrid { gap: 26px 20px !important; } }
+@media (max-width: 640px) { .site-foot .fcol a { min-height: 40px; padding: 0 !important; } }
