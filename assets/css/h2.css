@@ -135,3 +135,11 @@ p a:not([class]), li a:not([class]), dd a:not([class]), td a:not([class]), figca
 .site-foot .tm-notice { margin: 30px 0 0 !important; padding-top: 18px; border-top: 1px solid var(--border); }
 @media (max-width: 760px) { .site-foot .fgrid { gap: 26px 20px !important; } }
 @media (max-width: 640px) { .site-foot .fcol a { min-height: 40px; padding: 0 !important; } }
+/* ---------- page background (2026-11-28): no grid lines; light mode plain, dark mode keeps the soft colour ---------- */
+:root { --grid-line: transparent !important; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) { --aurora-a: transparent !important; --aurora-b: transparent !important; --aurora-c: transparent !important; --aurora-d: transparent !important; --vignette: transparent !important; }
+  :root:not([data-theme="dark"]) .site-aurora, :root:not([data-theme="dark"]) .site-orb, :root:not([data-theme="dark"]) .hero-glow { display: none !important; }
+}
+:root[data-theme="light"] { --aurora-a: transparent !important; --aurora-b: transparent !important; --aurora-c: transparent !important; --aurora-d: transparent !important; --vignette: transparent !important; }
+:root[data-theme="light"] .site-aurora, :root[data-theme="light"] .site-orb, :root[data-theme="light"] .hero-glow { display: none !important; }
