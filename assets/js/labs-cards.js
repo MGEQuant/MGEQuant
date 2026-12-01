@@ -156,7 +156,7 @@
         el.querySelector('#tc').oninput = function (e) { s.cool = +e.target.value; self.mount(el); focusKeep(el, '#tc'); };
         [].forEach.call(el.querySelectorAll('#ts button'), function (b) { b.onclick = function () { s.streak = +b.getAttribute('data-n'); self.mount(el); }; });
       } },
-    { tag: 'PROP LEDGER', title: 'What your accounts actually cost and paid',
+    { tag: 'FEES &amp; PAYOUTS', title: 'What your accounts actually cost and paid',
       why: 'Fees, resets and payouts in one place, so you can see where you really stand.',
       det: ['Enter fees and payouts, or use what Payout Guard already saw.', 'Totals by period, including history from before you started.'],
       tip: 'Add a fee or a payout and watch the net.',

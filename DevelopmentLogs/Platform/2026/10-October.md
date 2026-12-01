@@ -6,11 +6,11 @@ title: "Platform — October 2026"
 
 <a id="october-1315--mge-labs-a-trade-journal-for-ninjatrader-8-in-private-beta"></a>
 
-## October 17–23 — Payout Guard, Prop Ledger, and guards for the habits that follow a loss
+## October 17–23 — Payout Guard, Fees & Payouts, and guards for the habits that follow a loss
 
 Payout Guard now keeps every prop account on every PC in one searchable list, with the accounts that need you first. Some traders hold dozens of accounts at once, so a page per account does not work. Each account is tracked against the rules you enter for it, and the page has one job: when a payout is within reach, say so before the next trade.
 
-Prop Ledger adds up what prop trading has cost: evaluation fees, resets, activation and monthly fees against payouts, per firm and per account, so the net is one number. Fees are typed in by hand, because they are paid on the firms' own sites. Accounts appear under a nickname you choose, never an account number.
+Fees & Payouts adds up what prop trading has cost: evaluation fees, resets, activation and monthly fees against payouts, per firm and per account, so the net is one number. Fees are typed in by hand, because they are paid on the firms' own sites. Accounts appear under a nickname you choose, never an account number.
 
 Four habit guards sit inside the same tool: a cooldown after a losing trade, stopping for the day after a set number of losses in a row, no larger size right after a loss, and too many trades too fast. The numbers are yours, and they start as warnings, not blocks. They ran on a simulator account before anyone else got them.
 
