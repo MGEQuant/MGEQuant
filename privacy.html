@@ -456,6 +456,14 @@
   .legal table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 10px 0; }
   .legal th, .legal td { text-align: left; border-bottom: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
   .legal th { color: var(--silver); }
+  .legal td:first-child { width: 58%; }
+  @media (max-width: 640px) {
+    .legal table, .legal tbody, .legal tr, .legal td, .legal td:first-child { display: block; width: auto; }
+    .legal tr:first-child { display: none; }
+    .legal tr { border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .legal td { border: 0; padding: 2px 0; }
+    .legal td + td { margin-top: 4px; padding-left: 12px; border-left: 3px solid var(--border); color: var(--text-dim); }
+  }
   .legal-toc { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; margin: 6px 0 4px; }
   mark.fill { background: #ffb020; color: #111; padding: 0 4px; border-radius: 4px; }
 </style>
