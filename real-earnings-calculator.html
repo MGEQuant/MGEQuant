@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <script>(function(){try{var t=localStorage.getItem('mgequant-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Add up evaluation fees, resets, activation fees and monthly costs across all your prop accounts, against the payouts you actually received. See what the whole operation really earns. Free, runs in your browser.">
+  <link rel="canonical" href="https://mgequant.com/real-earnings-calculator.html">
+  <meta name="theme-color" content="#06070a">
+  <title>MGEQuant Prop accounts real earnings calculator</title>
+  <style>
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --bg:#f2f4f8; --surface:#ffffff; --surface-2:#f6f8fb; --inset:#eef1f6; --border:#d5dae3; --divider:#e3e7ee;
+      --text:#171a21; --muted:#596070; --faint:#8b919e;
+      --blue:#1668dc; --blue-hi:#1155c4; --blue-soft:#e3edfd;
+      --good:#1d8a43; --good-soft:#e2f4e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#c2255c; --bad-soft:#fbe4ec;
+      --axis:#7c8392; --glow: rgba(59,139,255,0.16); --shadow:0 6px 18px rgba(20,30,50,.08);
+      --font:'Satoshi', Inter, 'Segoe UI', sans-serif;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#06070a; --surface:#0d0f14; --surface-2:#11141b; --inset:#0a0c11; --border:#1e222b; --divider:#1a1e27;
+      --text:#d3d7df; --muted:#8a90a0; --faint:#5d6371;
+      --blue:#3b8bff; --blue-hi:#6fa8ff; --blue-soft:rgba(59,139,255,.14);
+      --good:#4cc06a; --good-soft:rgba(76,192,106,.13); --warn:#e0a43a; --warn-soft:rgba(224,164,58,.13); --bad:#e2609f; --bad-soft:rgba(226,96,159,.13);
+      --axis:#6f7686; --glow: rgba(59,139,255,0.18); --shadow:0 10px 26px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100dvh;font-family:var(--font);font-size:15px;line-height:1.55;background:var(--bg);color:var(--text)}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px 320px at 50% -80px, var(--glow), transparent 70%)}
+    a{color:var(--blue)}
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+    .home{display:inline-flex;gap:6px;font-size:14px;text-decoration:none;margin-bottom:10px}
+    .chip-brand{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .chip-brand i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    h1{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:900;letter-spacing:-.01em}
+    h1 span{color:var(--blue)}
+    .lead{color:var(--muted);margin-top:6px;max-width:74ch}
+    .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit}
+    .theme-btn:hover{border-color:var(--blue)}
+    .main{display:flex;flex-direction:column;gap:14px}
+    .verdict{display:flex;align-items:center;gap:16px;border-radius:16px;padding:18px 20px;border:1px solid var(--border);background:var(--surface)}
+    .verdict .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;background:var(--blue-soft);color:var(--blue-hi)}
+    .verdict h2{font-size:20px;line-height:1.25}
+    .verdict p{color:var(--muted);margin-top:2px}
+    .verdict.ready{background:linear-gradient(120deg,var(--good-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--good) 45%,var(--border))}
+    .verdict.ready .ic{background:var(--good-soft);color:var(--good)}
+    .verdict.breach{background:linear-gradient(120deg,var(--bad-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--bad) 45%,var(--border))}
+    .verdict.breach .ic{background:var(--bad-soft);color:var(--bad)}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;min-width:0;box-shadow:var(--shadow)}
+    .kpi .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .kpi .v{font-size:clamp(19px,2vw,26px);font-weight:900;margin:6px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .kpi .s{font-size:12px;color:var(--muted)}
+    .good{color:var(--good)}.bad{color:var(--bad)}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+    .box h3{font-size:15px;display:flex;align-items:center;gap:10px}.box .sub{color:var(--muted);font-size:13px;margin:2px 0 12px}
+    .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-hi);font-size:12px;flex:none}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+    th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--divider);white-space:nowrap}
+    th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    th:first-child,td:first-child{text-align:left}
+    td input{width:100%;min-width:84px;background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:7px 9px;color:var(--text);font:inherit;font-size:13.5px;text-align:right}
+    td:first-child input{text-align:left;min-width:120px}
+    td input:focus{outline:2px solid color-mix(in oklab,var(--blue) 55%,transparent);outline-offset:1px;border-color:var(--blue)}
+    td.net{font-weight:700}
+    tfoot td{font-weight:800;border-top:2px solid var(--border);border-bottom:0}
+    .x{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font:inherit}
+    .x:hover{border-color:var(--bad);color:var(--bad)}
+    .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .btn:hover{border-color:var(--blue)}
+    .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+    .field input{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:9px 11px;color:var(--text);font:inherit;font-size:14px}
+    .hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+    .bars{display:flex;flex-direction:column;gap:10px}
+    .bar-row{display:grid;grid-template-columns:140px 1fr 90px;gap:10px;align-items:center;font-size:13px}
+    .bar-row .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .track{display:flex;flex-direction:column;gap:3px}
+    .track i{display:block;height:9px;border-radius:99px;min-width:2px}
+    .track .c{background:var(--bad)}.track .p{background:var(--good)}
+    .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+    .legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+    .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .how div{background:var(--surface-2);border:1px solid var(--divider);border-radius:10px;padding:12px 14px;font-size:13.5px}
+    .how b{display:block;margin-bottom:4px}
+    .disclaimer{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--divider);border-radius:12px;padding:12px 14px}
+    .page-foot{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 24px 30px;text-align:center;font-size:12px;letter-spacing:.04em;color:var(--faint);border-top:1px solid var(--divider)}
+    @media (max-width: 1000px){.kpis{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+    @media (max-width: 640px){.wrap{padding:16px 16px 30px}.top{flex-direction:column-reverse}.theme-btn{align-self:flex-end}.verdict{flex-wrap:wrap}.chip-brand{margin:6px 0 0}.bar-row{grid-template-columns:90px 1fr 76px}}
+  </style>
+  <link rel="stylesheet" href="/assets/css/faq-bot.css?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<link rel="stylesheet" href="/assets/css/search.css">
+<link rel="stylesheet" href="/assets/css/h2.css?v=4">
+<script src="/assets/js/h2.js" defer></script>
+</head>
+<body class="calc-page">
+<a style="position:absolute;left:8px;top:-60px;background:#1e6fff;color:#fff;padding:10px 14px;border-radius:8px;z-index:99" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'" class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <nav class="crumbs crumbs-inline" aria-label="Breadcrumb"><ol><li><a class="home" href="/">Home</a></li><li aria-current="page">Real earnings calculator</li></ol></nav><span class="chip-brand"><i aria-hidden="true"></i>Free tool</span>
+        <h1>What your prop accounts <span>really earn</span></h1>
+        <p class="lead">One payout can hide five failed evaluations. List every account, what it cost you and what it actually paid you, and see the result of the whole operation, not just the best account. Runs only in your browser.</p>
+      </div>
+      <a class="nav-search" href="/search.html" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="ns-label">Search</span><kbd data-kbd>Ctrl K</kbd></a>
+      <button class="theme-btn" data-theme-toggle aria-label="Switch light or dark theme">☀︎ / ☾</button>
+    </header>
+
+    <main class="main" id="main">
+      <section class="verdict" id="verdict" aria-live="polite"><div class="ic" id="vIc">$</div><div><h2 id="vTitle"></h2><p id="vText"></p></div></section>
+
+      <section class="kpis">
+        <div class="kpi"><div class="k">Total spent</div><div class="v" id="kSpent"></div><div class="s" id="kSpentS"></div></div>
+        <div class="kpi"><div class="k">Payouts received</div><div class="v" id="kPaid"></div><div class="s" id="kPaidS"></div></div>
+        <div class="kpi"><div class="k">Net result</div><div class="v" id="kNet"></div><div class="s">payouts minus everything spent</div></div>
+        <div class="kpi"><div class="k">Back per $1 spent</div><div class="v" id="kRoi"></div><div class="s" id="kRoiS"></div></div>
+      </section>
+
+      <section class="box">
+        <h3><span class="n">1</span>Your accounts</h3>
+        <p class="sub">One row per account, including the ones that failed. Payouts = what actually reached you, after the split.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Account</th><th>Evaluation fee</th><th>Resets</th><th>Activation fee</th><th>Payouts received</th><th>Net</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot><tr><td>All accounts</td><td id="tEval"></td><td id="tReset"></td><td id="tAct"></td><td id="tPaid"></td><td id="tNet" class="net"></td><td></td></tr></tfoot>
+        </table></div>
+        <div class="btns"><button class="btn" id="addBtn" type="button">+ Add account</button><button class="btn" id="exampleBtn" type="button">Load example</button><button class="btn" id="clearBtn" type="button">Clear all</button></div>
+      </section>
+
+      <section class="box">
+        <h3><span class="n">2</span>Running costs</h3>
+        <p class="sub">Costs that are not tied to one account. Leave at 0 if you have none.</p>
+        <div class="fields">
+          <div class="field"><label for="monthly">Monthly costs ($ per month)</label><input id="monthly" type="number" min="0" step="any" value="0"><p class="hint">Data feed, platform, software, servers.</p></div>
+          <div class="field"><label for="months">Months</label><input id="months" type="number" min="0" step="1" value="0"><p class="hint">How long you have been paying them.</p></div>
+          <div class="field"><label for="other">Other one-time costs ($)</label><input id="other" type="number" min="0" step="any" value="0"><p class="hint">Courses, tools, anything else for this.</p></div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h3>Cost vs payouts per account</h3>
+        <p class="sub">Red = what the account cost. Green = what it paid you.</p>
+        <div class="bars" id="bars"></div>
+        <div class="legend"><span><i style="background:var(--bad)"></i>Cost</span><span><i style="background:var(--good)"></i>Payouts received</span></div>
+      </section>
+
+      <section class="box">
+        <h3>How to read it</h3>
+        <div class="how">
+          <div><b>Count the failures too</b>The accounts that never paid are part of the cost of the ones that did. Leaving them out makes any operation look better than it is.</div>
+          <div><b>Back per $1 spent</b>How many dollars came back for every dollar spent. Under 1.00 means the operation has cost more than it paid, so far.</div>
+          <div><b>Payouts, not balances</b>Only count money that reached you. An account balance is not earnings until it is paid out.</div>
+        </div>
+      </section>
+
+      <section class="box"><h3>Keep it up to date instead</h3><p class="sub" style="margin:4px 0 0">This page forgets everything when you close it. MGE Labs keeps the same view, Fees &amp; Payouts, next to your NinjaTrader 8 trade journal. <a href="/labs.html#journal">See MGE Labs &rarr;</a></p></section>
+
+      <section class="disclaimer"><strong>Planning tool only.</strong> The result comes only from the numbers you enter and describes the past, not the future. Fees and payout rules differ by firm and change often. Trading futures involves substantial risk of loss. Not financial or tax advice.</section>
+    </main>
+  </div>
+
+  <footer class="page-foot">Calculations run 100% locally in your browser. No data ever leaves your device.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString(undefined, { maximumFractionDigits: 0 });
+const val = (el) => { const v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const EXAMPLE = [
+  ['Account 1', 150, 300, 130, 0],
+  ['Account 2', 150, 100, 130, 1800],
+  ['Account 3', 150, 0, 0, 0],
+  ['Account 4', 150, 200, 130, 950],
+  ['Account 5', 150, 100, 0, 0],
+];
+
+function addRow(r = ['Account ' + ($('rows').children.length + 1), 0, 0, 0, 0]) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input aria-label="Account name" value="${esc(r[0])}" maxlength="30"></td>` +
+    [1, 2, 3, 4].map((i) => `<td><input type="number" min="0" step="any" value="${r[i]}" aria-label="${['', 'Evaluation fee', 'Resets', 'Activation fee', 'Payouts received'][i]}"></td>`).join('') +
+    `<td class="net"></td><td><button class="x" type="button" aria-label="Remove account">✕</button></td>`;
+  tr.querySelectorAll('input').forEach((el) => el.addEventListener('input', calculate));
+  tr.querySelector('.x').addEventListener('click', () => { tr.remove(); calculate(); });
+  $('rows').appendChild(tr);
+}
+
+function setVerdict(cls, icon, title, text) { $('verdict').className = 'verdict ' + cls; $('vIc').textContent = icon; $('vTitle').textContent = title; $('vText').textContent = text; }
+
+function calculate() {
+  const rows = [...$('rows').children].map((tr) => {
+    const ins = tr.querySelectorAll('input');
+    const r = { name: ins[0].value || 'Account', ev: val(ins[1]), rs: val(ins[2]), ac: val(ins[3]), pd: val(ins[4]) };
+    r.cost = r.ev + r.rs + r.ac; r.net = r.pd - r.cost;
+    const cell = tr.querySelector('td.net'); cell.textContent = money(r.net); cell.className = 'net ' + (r.net > 0 ? 'good' : r.net < 0 ? 'bad' : '');
+    return r;
+  });
+  const sum = (k) => rows.reduce((a, r) => a + r[k], 0);
+  const ev = sum('ev'), rs = sum('rs'), ac = sum('ac'), pd = sum('pd'), acctCost = ev + rs + ac;
+  const running = val($('monthly')) * val($('months')) + val($('other'));
+  const spent = acctCost + running, net = pd - spent;
+  $('tEval').textContent = money(ev); $('tReset').textContent = money(rs); $('tAct').textContent = money(ac); $('tPaid').textContent = money(pd);
+  $('tNet').textContent = money(pd - acctCost); $('tNet').className = 'net ' + (pd - acctCost > 0 ? 'good' : pd - acctCost < 0 ? 'bad' : '');
+
+  const paying = rows.filter((r) => r.pd > 0).length;
+  $('kSpent').textContent = money(spent);
+  $('kSpentS').textContent = running > 0 ? `${money(acctCost)} accounts + ${money(running)} running` : `${rows.length} account${rows.length === 1 ? '' : 's'}`;
+  $('kPaid').textContent = money(pd);
+  $('kPaidS').textContent = `${paying} of ${rows.length} account${rows.length === 1 ? '' : 's'} paid out`;
+  $('kNet').textContent = money(net); $('kNet').className = 'v ' + (net > 0 ? 'good' : net < 0 ? 'bad' : '');
+  $('kRoi').textContent = spent > 0 ? (pd / spent).toFixed(2) : '–';
+  $('kRoiS').textContent = spent > 0 ? (pd >= spent ? 'more came back than went in' : `${money(spent - pd)} more in payouts to break even`) : 'enter your costs';
+
+  const max = Math.max(1, ...rows.map((r) => Math.max(r.cost, r.pd)));
+  $('bars').innerHTML = rows.length ? rows.map((r) => `<div class="bar-row"><span class="lbl" title="${esc(r.name)}">${esc(r.name)}</span><div class="track"><i class="c" style="width:${(100 * r.cost / max).toFixed(1)}%"></i><i class="p" style="width:${(100 * r.pd / max).toFixed(1)}%"></i></div><b class="${r.net > 0 ? 'good' : r.net < 0 ? 'bad' : ''}">${money(r.net)}</b></div>`).join('') : '<p class="sub">Add an account to see it here.</p>';
+
+  if (spent === 0 && pd === 0) setVerdict('', '$', 'Add your accounts to see the real result', 'Use “Load example” to see how it works.');
+  else if (net >= 0) setVerdict('ready', '✓', `The whole operation is up ${money(net)}`, `Across ${rows.length} account${rows.length === 1 ? '' : 's'}, ${paying} paid out. Every cost is counted, including the accounts that never paid.`);
+  else setVerdict('breach', '✕', `The whole operation is down ${money(-net)}`, `${paying} of ${rows.length} account${rows.length === 1 ? '' : 's'} paid out, but the total spent is still more than the payouts received.` + (paying ? ' The paying accounts alone can make it look better than it is.' : ''));
+}
+
+function load(rows) { $('rows').innerHTML = ''; rows.forEach(addRow); calculate(); }
+$('addBtn').addEventListener('click', () => { addRow(); calculate(); });
+$('exampleBtn').addEventListener('click', () => { $('monthly').value = 40; $('months').value = 3; $('other').value = 0; load(EXAMPLE); });
+$('clearBtn').addEventListener('click', () => { $('monthly').value = 0; $('months').value = 0; $('other').value = 0; load([['Account 1', 0, 0, 0, 0]]); });
+['monthly', 'months', 'other'].forEach((id) => $(id).addEventListener('input', calculate));
+(function(){ const KEY='mgequant-theme'; const btn = document.querySelector('[data-theme-toggle]'); const root = document.documentElement; let theme; try { theme = localStorage.getItem(KEY); } catch(e) {} theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); root.setAttribute('data-theme', theme); btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); try { localStorage.setItem(KEY, theme); } catch(e) {} }); })();
+$('monthly').value = 40; $('months').value = 3; load(EXAMPLE);
+</script>
+<script src="/assets/js/faq-bot.js?v=5" defer></script>
+<script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/beta-card.js?v=3" defer></script>
+</body>
+</html>
