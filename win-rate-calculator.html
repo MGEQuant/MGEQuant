@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <script>(function(){try{var t=localStorage.getItem('mgequant-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Find the win rate you need to break even at your average win, average loss and costs, and how many trades it takes before your own win rate means something. Free, runs in your browser.">
+  <link rel="canonical" href="https://mgequant.com/win-rate-calculator.html">
+  <meta name="theme-color" content="#06070a">
+  <title>MGEQuant Break-even win rate calculator</title>
+  <style>
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --bg:#f2f4f8; --surface:#ffffff; --surface-2:#f6f8fb; --inset:#eef1f6; --border:#d5dae3; --divider:#e3e7ee;
+      --text:#171a21; --muted:#596070; --faint:#8b919e;
+      --blue:#1668dc; --blue-hi:#1155c4; --blue-soft:#e3edfd;
+      --good:#1d8a43; --good-soft:#e2f4e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#c2255c; --bad-soft:#fbe4ec;
+      --grid-line:#e6e9ef; --axis:#7c8392; --glow: rgba(59,139,255,0.16); --shadow:0 6px 18px rgba(20,30,50,.08);
+      --font:'Satoshi', Inter, 'Segoe UI', sans-serif;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#06070a; --surface:#0d0f14; --surface-2:#11141b; --inset:#0a0c11; --border:#1e222b; --divider:#1a1e27;
+      --text:#d3d7df; --muted:#8a90a0; --faint:#5d6371;
+      --blue:#3b8bff; --blue-hi:#6fa8ff; --blue-soft:rgba(59,139,255,.14);
+      --good:#4cc06a; --good-soft:rgba(76,192,106,.13); --warn:#e0a43a; --warn-soft:rgba(224,164,58,.13); --bad:#e2609f; --bad-soft:rgba(226,96,159,.13);
+      --grid-line:#1a1f29; --axis:#6f7686; --glow: rgba(59,139,255,0.18); --shadow:0 10px 26px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100dvh;font-family:var(--font);font-size:15px;line-height:1.55;background:var(--bg);color:var(--text)}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px 320px at 50% -80px, var(--glow), transparent 70%)}
+    a{color:var(--blue)}
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+    .home{display:inline-flex;gap:6px;font-size:14px;text-decoration:none;margin-bottom:10px}
+    .chip-brand{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .chip-brand i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    h1{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:900;letter-spacing:-.01em}
+    h1 span{color:var(--blue)}
+    .lead{color:var(--muted);margin-top:6px;max-width:72ch}
+    .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit}
+    .theme-btn:hover{border-color:var(--blue)}
+    .layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:18px;align-items:start}
+    .side{background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);position:sticky;top:14px;padding:6px 0 4px}
+    .grp{padding:12px 16px;border-bottom:1px solid var(--divider)}
+    .grp:last-child{border-bottom:0}
+    .grp h2{display:flex;align-items:center;gap:10px;font-size:14px;margin-bottom:10px}
+    .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-hi);font-size:12px;flex:none}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .full{grid-column:1/-1}
+    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+    .field input{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:9px 11px;color:var(--text);font:inherit;font-size:14px}
+    .field input:focus{outline:2px solid color-mix(in oklab,var(--blue) 55%,transparent);outline-offset:1px;border-color:var(--blue)}
+    .hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+    .main{min-width:0;display:flex;flex-direction:column;gap:14px}
+    .verdict{display:flex;align-items:center;gap:16px;border-radius:16px;padding:18px 20px;border:1px solid var(--border);background:var(--surface)}
+    .verdict .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;background:var(--blue-soft);color:var(--blue-hi)}
+    .verdict h2{font-size:20px;line-height:1.25}
+    .verdict p{color:var(--muted);margin-top:2px}
+    .verdict.ready{background:linear-gradient(120deg,var(--good-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--good) 45%,var(--border))}
+    .verdict.ready .ic{background:var(--good-soft);color:var(--good)}
+    .verdict.building{background:linear-gradient(120deg,var(--warn-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--warn) 40%,var(--border))}
+    .verdict.building .ic{background:var(--warn-soft);color:var(--warn)}
+    .verdict.breach{background:linear-gradient(120deg,var(--bad-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--bad) 45%,var(--border))}
+    .verdict.breach .ic{background:var(--bad-soft);color:var(--bad)}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;min-width:0;box-shadow:var(--shadow)}
+    .kpi .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .kpi .v{font-size:clamp(19px,2vw,26px);font-weight:900;margin:6px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .kpi .s{font-size:12px;color:var(--muted)}
+    .good{color:var(--good)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+    .box h3{font-size:15px}.box .sub{color:var(--muted);font-size:13px;margin:2px 0 12px}
+    #scale svg{display:block;width:100%;height:auto}
+    .ax{fill:var(--axis);font-size:11px;font-family:var(--font)}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:8px}
+    .legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+    th,td{padding:8px 8px;text-align:right;border-bottom:1px solid var(--divider);white-space:nowrap}
+    th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    th:first-child,td:first-child{text-align:left}
+    tr.you td{background:var(--blue-soft);font-weight:700}
+    .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .how div{background:var(--surface-2);border:1px solid var(--divider);border-radius:10px;padding:12px 14px;font-size:13.5px}
+    .how b{display:block;margin-bottom:4px}
+    .disclaimer{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--divider);border-radius:12px;padding:12px 14px}
+    .page-foot{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 24px 30px;text-align:center;font-size:12px;letter-spacing:.04em;color:var(--faint);border-top:1px solid var(--divider)}
+    @media (max-width: 1000px){.layout{grid-template-columns:1fr}.side{position:static}.kpis{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}}
+    @media (max-width: 640px){.wrap{padding:16px 16px 30px}.top{flex-direction:column-reverse}.theme-btn{align-self:flex-end}.verdict{flex-wrap:wrap}.chip-brand{margin:6px 0 0}}
+  </style>
+  <link rel="stylesheet" href="/assets/css/faq-bot.css?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<link rel="stylesheet" href="/assets/css/search.css">
+<link rel="stylesheet" href="/assets/css/h2.css?v=4">
+<script src="/assets/js/h2.js" defer></script>
+</head>
+<body class="calc-page">
+<a style="position:absolute;left:8px;top:-60px;background:#1e6fff;color:#fff;padding:10px 14px;border-radius:8px;z-index:99" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'" class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <nav class="crumbs crumbs-inline" aria-label="Breadcrumb"><ol><li><a class="home" href="/">Home</a></li><li aria-current="page">Break-even win rate calculator</li></ol></nav><span class="chip-brand"><i aria-hidden="true"></i>Free tool</span>
+        <h1>Break-even <span>win rate</span> calculator</h1>
+        <p class="lead">Enter your average win, average loss and costs to see the win rate you need just to break even. Add your own record to see whether it is clearly above that line yet, or still too few trades to tell. Runs only in your browser.</p>
+      </div>
+      <a class="nav-search" href="/search.html" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="ns-label">Search</span><kbd data-kbd>Ctrl K</kbd></a>
+      <button class="theme-btn" data-theme-toggle aria-label="Switch light or dark theme">☀︎ / ☾</button>
+    </header>
+
+    <div class="layout">
+      <aside class="side" aria-label="Inputs">
+        <div class="grp">
+          <h2><span class="n">1</span>Your average trade</h2>
+          <div class="fields">
+            <div class="field"><label for="avgWin">Average win ($)</label><input id="avgWin" type="number" min="0" step="any" value="200"></div>
+            <div class="field"><label for="avgLoss">Average loss ($)</label><input id="avgLoss" type="number" min="0" step="any" value="100"></div>
+            <div class="field full"><label for="cost">Costs per trade ($)</label><input id="cost" type="number" min="0" step="any" value="5"><p class="hint">Commission and fees for one round trip. Use 0 to leave costs out.</p></div>
+          </div>
+        </div>
+        <div class="grp">
+          <h2><span class="n">2</span>Your record so far</h2>
+          <div class="fields">
+            <div class="field"><label for="winRate">Win rate (%)</label><input id="winRate" type="number" min="0" max="100" step="any" value="40"></div>
+            <div class="field"><label for="trades">Number of trades</label><input id="trades" type="number" min="1" step="1" value="30"></div>
+            <p class="hint full">Leave the example values in to see how it works, or use the numbers from your journal.</p>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="verdict" id="verdict" aria-live="polite"><div class="ic" id="vIc">?</div><div><h2 id="vTitle"></h2><p id="vText"></p></div></section>
+
+        <section class="kpis">
+          <div class="kpi"><div class="k">Break-even win rate</div><div class="v" id="kBe"></div><div class="s" id="kBeS"></div></div>
+          <div class="kpi"><div class="k">Your win rate</div><div class="v" id="kWr"></div><div class="s" id="kWrS"></div></div>
+          <div class="kpi"><div class="k">Average per trade</div><div class="v" id="kExp"></div><div class="s">after costs, at your win rate</div></div>
+          <div class="kpi"><div class="k">Trades to tell</div><div class="v" id="kN"></div><div class="s" id="kNS"></div></div>
+        </section>
+
+        <section class="box">
+          <h3>Where you stand</h3>
+          <p class="sub">The band is the range your true win rate could still be in after this many trades (95% range). If the band crosses the break-even line, the record cannot tell yet.</p>
+          <div id="scale"></div>
+          <div class="legend"><span><i style="background:var(--bad)"></i>Break-even line</span><span><i style="background:var(--blue-soft);border:1px solid var(--blue)"></i>Range of your true win rate</span><span><i style="background:var(--blue)"></i>Your win rate</span></div>
+        </section>
+
+        <section class="box">
+          <h3>Break-even at other win/loss sizes</h3>
+          <p class="sub">Same average loss and costs as you entered; only the average win changes.</p>
+          <div class="table-wrap"><table><thead><tr><th>Average win : average loss</th><th>Average win</th><th>Break-even win rate</th></tr></thead><tbody id="tbl"></tbody></table></div>
+        </section>
+
+        <section class="box">
+          <h3>How to read it</h3>
+          <div class="how">
+            <div><b>Break-even line</b>The share of trades you must win so that wins pay for losses and costs. Bigger wins compared with losses lower it; costs raise it.</div>
+            <div><b>Too few trades</b>Over 20 or 30 trades a win rate can swing a lot by chance alone. Until the band clears the line, treat the record as unproven, good or bad.</div>
+            <div><b>Trades to tell</b>About how many trades it takes, at your current win rate, before the band clears the line. It assumes every win and loss is your average size, so treat it as a minimum.</div>
+          </div>
+        </section>
+
+        <section class="disclaimer"><strong>Planning tool only.</strong> The numbers come only from what you enter and assume your future trades look like your past ones, which they may not. Past performance is not necessarily indicative of future results. Trading futures involves substantial risk of loss. Not financial advice.</section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="page-foot">Calculations run 100% locally in your browser. No data ever leaves your device.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const Z = 1.96;
+const num = (id) => { const v = parseFloat($(id).value); return isFinite(v) ? v : NaN; };
+const pct = (x, d = 1) => (x * 100).toFixed(d) + '%';
+const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString(undefined, { maximumFractionDigits: 2 });
+const css = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+function breakEven(win, loss, cost) { return (loss + cost) / (win + loss); }
+function wilson(p, n) {
+  const d = 1 + Z * Z / n, c = (p + Z * Z / (2 * n)) / d;
+  const h = Z * Math.sqrt(p * (1 - p) / n + Z * Z / (4 * n * n)) / d;
+  return [Math.max(0, c - h), Math.min(1, c + h)];
+}
+function tradesNeeded(p, be) {
+  if (Math.abs(p - be) < 1e-9) return Infinity;
+  let n = Math.ceil(Z * Z * p * (1 - p) / Math.pow(p - be, 2));
+  while (n < 100000) { const [lo, hi] = wilson(p, n); if (lo > be || hi < be) return n; n++; }
+  return Infinity;
+}
+
+function setVerdict(cls, icon, title, text) {
+  $('verdict').className = 'verdict ' + cls; $('vIc').textContent = icon; $('vTitle').textContent = title; $('vText').textContent = text;
+}
+
+function drawScale(be, p, lo, hi) {
+  const W = 760, H = 92, L = 16, R = 16, y = 34, x = (v) => L + v * (W - L - R);
+  let ticks = '';
+  for (let t = 0; t <= 100; t += 10) ticks += `<line x1="${x(t / 100)}" x2="${x(t / 100)}" y1="${y + 18}" y2="${y + 24}" stroke="${css('--axis')}"/><text class="ax" x="${x(t / 100)}" y="${y + 38}" text-anchor="middle">${t}%</text>`;
+  const band = isFinite(lo) ? `<rect x="${x(lo)}" y="${y - 12}" width="${Math.max(2, x(hi) - x(lo))}" height="24" rx="6" fill="${css('--blue-soft')}" stroke="${css('--blue')}"/>` : '';
+  const dot = isFinite(p) ? `<circle cx="${x(p)}" cy="${y}" r="7" fill="${css('--blue')}"><title>Your win rate ${pct(p)}</title></circle>` : '';
+  const line = be <= 1 ? `<line x1="${x(be)}" x2="${x(be)}" y1="${y - 26}" y2="${y + 20}" stroke="${css('--bad')}" stroke-width="3"/><text class="ax" x="${x(be)}" y="${y - 30}" text-anchor="middle" style="fill:${css('--bad')};font-weight:700">break-even ${pct(be)}</text>` : '';
+  $('scale').innerHTML = `<svg viewBox="0 0 ${W} ${H + 6}" role="img" aria-label="Win rate scale from 0 to 100 percent"><line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" stroke="${css('--divider')}" stroke-width="10" stroke-linecap="round"/>${ticks}${band}${line}${dot}</svg>`;
+}
+
+function calculate() {
+  const win = num('avgWin'), loss = num('avgLoss'), cost = Math.max(0, num('cost') || 0);
+  const p = num('winRate') / 100, n = Math.floor(num('trades'));
+  if (!(win > 0) || !(loss > 0)) {
+    setVerdict('', '?', 'Enter an average win and an average loss', 'Both must be above zero.');
+    ['kBe','kBeS','kWr','kWrS','kExp','kN','kNS'].forEach((k) => $(k).textContent = '–'); $('scale').innerHTML = ''; $('tbl').innerHTML = ''; return;
+  }
+  const be = breakEven(win, loss, cost);
+  $('kBe').textContent = be >= 1 ? 'Not reachable' : pct(be);
+  $('kBeS').textContent = `at ${(win / loss).toFixed(2)} : 1` + (cost > 0 ? ', with costs' : '');
+
+  const rows = [0.5, 1, 1.5, 2, 3];
+  const mine = win / loss;
+  if (!rows.some((r) => Math.abs(r - mine) < 1e-9)) rows.push(mine);
+  rows.sort((a, b) => a - b);
+  $('tbl').innerHTML = rows.map((r) => {
+    const b = breakEven(r * loss, loss, cost), you = Math.abs(r - mine) < 1e-9;
+    return `<tr class="${you ? 'you' : ''}"><td>${r.toFixed(2)} : 1${you ? ' (yours)' : ''}</td><td>${money(r * loss)}</td><td>${b >= 1 ? 'Not reachable' : pct(b)}</td></tr>`;
+  }).join('');
+
+  const haveRecord = p >= 0 && p <= 1 && n >= 1;
+  if (!haveRecord) {
+    $('kWr').textContent = '–'; $('kWrS').textContent = 'enter a win rate and trade count'; $('kExp').textContent = '–'; $('kN').textContent = '–'; $('kNS').textContent = '';
+    drawScale(be, NaN, NaN, NaN);
+    setVerdict('', '%', `You need to win ${be >= 1 ? 'more than 100%' : pct(be)} of trades to break even`, 'Add your win rate and number of trades to check your own record against it.');
+    return;
+  }
+  const [lo, hi] = wilson(p, n);
+  const exp = p * (win - cost) - (1 - p) * (loss + cost);
+  $('kWr').textContent = pct(p);
+  $('kWrS').textContent = `range ${pct(lo, 0)} to ${pct(hi, 0)} over ${n} trades`;
+  $('kExp').textContent = money(exp); $('kExp').className = 'v ' + (exp > 0 ? 'good' : exp < 0 ? 'bad' : '');
+  const need = be < 1 ? tradesNeeded(p, be) : Infinity;
+  $('kN').textContent = isFinite(need) ? need.toLocaleString() : '–';
+  $('kNS').textContent = !isFinite(need) ? 'win rate equals break-even' : need <= n ? `you have ${n}: enough` : `you have ${n}: about ${(need - n).toLocaleString()} more`;
+  drawScale(be, p, lo, hi);
+
+  if (be >= 1) setVerdict('breach', '!', 'Break-even is not reachable at these sizes', 'With these costs, even winning every trade does not cover them. Check the numbers you entered.');
+  else if (lo > be) setVerdict('ready', '✓', 'Clearly above break-even over these trades', `Even the low end of your range (${pct(lo, 0)}) is above the ${pct(be)} you need. This describes the past trades only; keep checking as more come in.`);
+  else if (hi < be) setVerdict('breach', '✕', 'Clearly below break-even over these trades', `Even the high end of your range (${pct(hi, 0)}) is under the ${pct(be)} you need. At these sizes and costs the record loses money.`);
+  else setVerdict('building', '…', 'Too few trades to tell yet', `Your range (${pct(lo, 0)} to ${pct(hi, 0)}) still crosses the ${pct(be)} break-even line, so the result could be chance either way.` + (isFinite(need) ? ` At this win rate it takes about ${need.toLocaleString()} trades to know.` : ''));
+}
+
+['avgWin', 'avgLoss', 'cost', 'winRate', 'trades'].forEach((id) => $(id).addEventListener('input', calculate));
+(function(){ const KEY='mgequant-theme'; const btn = document.querySelector('[data-theme-toggle]'); const root = document.documentElement; let theme; try { theme = localStorage.getItem(KEY); } catch(e) {} theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); root.setAttribute('data-theme', theme); btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); try { localStorage.setItem(KEY, theme); } catch(e) {} calculate(); }); })();
+calculate();
+</script>
+<script src="/assets/js/faq-bot.js?v=5" defer></script>
+<script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/beta-card.js?v=3" defer></script>
+</body>
+</html>
