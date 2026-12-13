@@ -18,7 +18,7 @@ section { padding: 64px 0 12px; }
 .eyebrow { letter-spacing: .16em; font-size: .72rem; color: var(--m-acc); }
 
 /* headings: big and tight */
-.hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 850; letter-spacing: -0.04em; line-height: .98; }
+.hero h1 { font-size: clamp(2.4rem, 5.4vw, 3.6rem); font-weight: 850; letter-spacing: -0.04em; line-height: .98; }
 .hero .headline { font-weight: 600; letter-spacing: -0.02em; }
 .sec-head h2, .solo h2 {
   text-transform: none !important; letter-spacing: -0.03em !important;
