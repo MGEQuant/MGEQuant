@@ -88,6 +88,7 @@
 @media (max-width: 820px) {
   .lx-inner, .lx-grid { grid-template-columns: 1fr; }
   .lx-rail { flex-direction: row; flex-wrap: wrap; }
+  .lx-rail .lx-prog, .lx-rail .lx-seen { flex: 0 0 100%; } /* bar + "1 of 7 explored" on their own line */
   .lx-kb { display: none; }
   .lx-soon { grid-template-columns: 1fr; }
 }
