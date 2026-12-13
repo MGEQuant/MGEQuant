@@ -464,6 +464,74 @@
   .site-foot .tm-notice { margin: 16px 0 0; font-size: 12px; line-height: 1.45; opacity: .7; }
   @media (max-width: 760px) { .site-foot .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; } }
 </style>
+<link rel="stylesheet" href="/assets/css/faq-v2.css?v=1">
+<style>
+  .bkx-hero { position: relative; overflow: hidden; margin: 18px 0 24px; padding: 34px 32px 28px !important; border-radius: 18px; background: linear-gradient(160deg,#121b2b 0%,#070b14 100%); border: 1px solid rgba(59,139,255,.28); border-bottom: 3px solid #3b8bff; box-shadow: 0 3px 0 #05080f, 0 18px 40px -24px rgba(59,139,255,.65); }
+  .bkx-hero::before { content:""; position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(59,139,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(59,139,255,.08) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 85% 0%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 85% 0%, #000 10%, transparent 70%); }
+  .bkx-hero > * { position: relative; }
+  .bkx-hero h1 { color: #f2f5f9 !important; }
+  .bkx-lead { color: #c3ccd8 !important; max-width: 64ch; }
+  .bkx-hero .tm-pointer { margin: 16px 0 0 !important; font-size: 12px; color: #9aa6b6 !important; }
+  .bkx-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8cc6ff; background: rgba(59,139,255,.12); border: 1px solid rgba(59,139,255,.4); }
+  .bkx-badge i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; }
+  .bkx-flow { display: flex; align-items: center; gap: 0; margin: 22px 0 0; }
+  .bkx-node { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 10px; border-radius: 14px; text-align: center; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 3px 0 #05080f; }
+  .bkx-node svg { width: 28px; height: 28px; color: #c3ccd8; }
+  .bkx-node b { font-size: 13.5px; color: #f2f5f9; }
+  .bkx-node small { font-size: 11.5px; color: #9aa6b6; margin-top: -4px; }
+  .bkx-mid { background: linear-gradient(180deg,#1d2a40,#121b2b); border-color: rgba(59,139,255,.6); box-shadow: 0 3px 0 #05080f, 0 14px 30px -14px rgba(59,139,255,.9); }
+  .bkx-mid svg { color: #8cc6ff; }
+  .bkx-pipe { position: relative; flex: 0 0 56px; height: 4px; border-radius: 2px; background: rgba(59,139,255,.2); overflow: hidden; }
+  .bkx-pipe i { position: absolute; top: 0; left: -10px; width: 10px; height: 4px; border-radius: 2px; background: #4d9bff; box-shadow: 0 0 8px #3b8bff; animation: bkxflow 1.8s linear infinite; }
+  .bkx-pipe i:nth-child(2) { animation-delay: .6s; } .bkx-pipe i:nth-child(3) { animation-delay: 1.2s; }
+  @keyframes bkxflow { to { left: 100%; } }
+
+  .bkx-search { border: 1px solid rgba(59,139,255,.35) !important; box-shadow: 0 3px 0 #05080f, 0 20px 40px -28px rgba(59,139,255,.9); }
+  .bkx-search .bk-input { border-radius: 12px; padding-left: 44px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239aa6b6' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: 14px center; background-size: 18px; box-shadow: inset 0 2px 4px rgba(0,0,0,.18); }
+  .bkx-search .bk-input:focus { border-color: #3b8bff; box-shadow: 0 0 0 3px rgba(59,139,255,.25); }
+  .bkx-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+  .bkx-chips span { font-size: 13px; color: var(--text-dim); }
+  .bkx-chips button { padding: 6px 12px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--silver); background: var(--bg); border: 1px solid var(--border); box-shadow: 0 2px 0 rgba(0,0,0,.3); transition: transform .12s ease, border-color .15s ease; }
+  .bkx-chips button:hover { border-color: #3b8bff; }
+  .bkx-chips button:active { transform: translateY(2px); box-shadow: none; }
+  .bk-card { animation: bkxin .3s ease; padding: 16px !important; border-radius: 14px !important; }
+  .bk-card b { font-size: 1.05rem; }
+  .bk-badge { font-size: 12px !important; padding: 5px 11px !important; }
+  .bk-ok { background: rgba(52,211,153,.12); } .bk-nope { background: rgba(251,191,36,.12); } .bk-cond { background: rgba(59,139,255,.12); }
+  @keyframes bkxin { from { opacity: 0; transform: translateY(6px) scale(.98); } to { opacity: 1; transform: none; } }
+
+  .bkx-how .panel { position: relative; border-radius: 16px !important; background: linear-gradient(165deg,#151f30,#0a101b) !important; border: 1px solid rgba(255,255,255,.1) !important; border-top: 3px solid #3b8bff !important; box-shadow: 0 3px 0 #05080f; transition: transform .2s ease, box-shadow .2s ease; }
+  .bkx-how .panel:hover { transform: translateY(-4px); box-shadow: 0 3px 0 #05080f, 0 22px 40px -24px rgba(59,139,255,.9); }
+  .bkx-how h3 { color: #f2f5f9 !important; }
+  .bkx-how p { color: #c3ccd8 !important; }
+
+  .bkx-table { border-radius: 16px !important; border: 1px solid rgba(255,255,255,.1) !important; background: linear-gradient(165deg,#151f30,#0a101b) !important; box-shadow: 0 3px 0 #05080f; overflow: hidden; }
+  .bkx-table th { text-transform: uppercase; }
+  .bkx-table tbody tr { cursor: pointer; transition: background .15s ease; }
+  .bkx-table tbody tr:hover, .bkx-table tbody tr:focus-visible { background: rgba(59,139,255,.08); outline: none; }
+  .bkx-table td:first-child { font-weight: 700; color: #f2f5f9 !important; }
+  .bk-yes::before { content: "\2713"; display: inline-flex; width: 20px; height: 20px; margin-right: 8px; align-items: center; justify-content: center; border-radius: 50%; font-size: 12px; color: #052e1c; background: #34d399; }
+  .bk-no::before { content: "\2014"; margin-right: 8px; color: #9aa6b6; }
+  @media (max-width: 720px) {
+    .bkx-hero { padding: 24px 18px 20px !important; }
+    .bkx-flow { flex-direction: column; align-items: stretch; }
+    .bkx-pipe { flex: 0 0 22px; width: 4px; height: 22px; align-self: center; }
+    .bkx-pipe i { left: 0; top: -10px; width: 4px; height: 10px; animation-name: bkxflowv; }
+    @keyframes bkxflowv { to { top: 100%; } }
+    .bkx-table thead { display: none; }
+    .bkx-table tr { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .bkx-table td { border: 0 !important; padding: 2px 0 !important; }
+    .bkx-table td:nth-child(2) { grid-column: 1 / -1; grid-row: 2; color: #9aa6b6 !important; font-size: 13px; }
+    .bkx-table td:nth-child(3) { grid-row: 1; grid-column: 2; text-align: right; }
+  }
+  @media (hover: none) { .bkx-how .panel:hover { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .bkx-pipe i, .bk-card { animation: none; } }
+</style>
+<link rel="stylesheet" href="/assets/css/chrome.css?v=1">
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=5">
+<link rel="stylesheet" href="/assets/css/light-v2.css?v=2">
+<script src="/assets/js/light-v2.js?v=2" defer></script>
+<script src="/assets/js/header-v2.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -491,23 +559,32 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Brokers</li></ol></nav>
   </div>
   <main class="container" id="main" tabindex="-1">
-    <header class="page-head">
+    <header class="page-head bkx-hero">
+      <span class="bkx-badge"><i></i> Works inside NinjaTrader 8</span>
       <h1>Does MGE Labs support your broker?</h1>
-      <p>MGE Labs records your trades inside NinjaTrader 8, so it works with any account NinjaTrader 8 can connect to: brokers, prop-firm accounts and simulation. Every fill is recorded on your PC as it happens. No broker password, no waiting for a sync.</p>
-      <p class="tm-pointer" style="font-size:13px;opacity:.7;margin:8px 0 0">MGE Labs is independent software. NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC, which does not endorse or approve it (full notice at the foot of this page).</p>
+      <p class="bkx-lead">MGE Labs records your trades inside NinjaTrader 8, so it works with any account NinjaTrader 8 can connect to: brokers, prop-firm accounts and simulation. Every fill is recorded on your PC as it happens. No broker password, no waiting for a sync.</p>
+      <div class="bkx-flow" aria-hidden="true">
+        <div class="bkx-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg><b>Your broker or prop firm</b></div>
+        <div class="bkx-pipe"><i></i><i></i><i></i></div>
+        <div class="bkx-node bkx-mid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>NinjaTrader 8 + MGE Labs</b><small>on your PC</small></div>
+        <div class="bkx-pipe"><i></i><i></i><i></i></div>
+        <div class="bkx-node"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><b>Your journal</b></div>
+      </div>
+      <p class="tm-pointer">MGE Labs is independent software. NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC, which does not endorse or approve it (full notice at the foot of this page).</p>
     </header>
 
     <section id="broker-search">
-      <div class="panel" style="padding:20px">
+      <div class="panel bkx-search" style="padding:20px">
         <label for="bk-q" class="bk-label">Search your broker, prop firm or platform</label>
         <input id="bk-q" class="bk-input" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. Rithmic, Interactive Brokers, your prop firm, MetaTrader…">
+        <div class="bkx-chips" aria-label="Quick picks"><span>Try:</span><button type="button">Rithmic</button><button type="button">CQG</button><button type="button">Interactive Brokers</button><button type="button">Simulation</button><button type="button">MetaTrader</button><button type="button">TradingView</button></div>
         <div id="bk-result" class="bk-result" aria-live="polite"></div>
       </div>
     </section>
 
     <section id="how-it-works">
       <div class="sec-head"><div><h2>How it connects</h2><p>One add-on inside NinjaTrader 8. It listens to the fills of every account NinjaTrader is connected to, and sends the closed trades to your journal.</p></div></div>
-      <div class="labs-grid3">
+      <div class="labs-grid3 bkx-how">
         <div class="panel"><span class="labs-num">01 · ANY NT8 ACCOUNT</span><h3>If NinjaTrader can trade it, MGE Labs records it</h3><p>Live, prop-firm and Sim accounts, from any connection in NinjaTrader's Connections menu. Hand trades, ATM brackets and automated strategies alike.</p></div>
         <div class="panel"><span class="labs-num">02 · NO PASSWORDS</span><h3>Your broker login never leaves NinjaTrader</h3><p>MGE Labs never asks for your broker or prop-firm credentials. It reads the fills NinjaTrader already has, on your own PC.</p></div>
         <div class="panel"><span class="labs-num">03 · AS IT HAPPENS</span><h3>No sync to wait for</h3><p>Each trade reaches your journal seconds after it closes, and is measured for Setup Review about an hour later, from NinjaTrader's own data on your PC.</p></div>
@@ -516,7 +593,7 @@
 
     <section id="connections">
       <div class="sec-head"><div><h2>Common connections</h2><p>NinjaTrader 8's own connection types. Your broker or prop firm tells you which one your account uses.</p></div></div>
-      <div class="panel" style="padding:4px 18px">
+      <div class="panel bkx-table" style="padding:4px 18px">
         <table class="bk-table">
           <thead><tr><th>Connection</th><th>Used for</th><th>MGE Labs</th></tr></thead>
           <tbody>
@@ -533,7 +610,7 @@
     </section>
 
     <section id="faq">
-      <div class="sec-head"><div><h2>Questions</h2></div></div>
+      <div class="sec-head"><div><h2>Questions</h2><p>Tap a question to open it.</p></div></div>
       <details class="labs-faq"><summary>My prop firm is not listed. Does it work?</summary><p>If your firm gives you an account you can trade in NinjaTrader 8, yes. Check your firm's own rules before using any automation on an evaluation or funded account.</p></details>
       <details class="labs-faq"><summary>Do I need to keep a browser open?</summary><p>No. NinjaTrader must be open on the PC with its connection; your journal is online around the clock.</p></details>
       <details class="labs-faq"><summary>Several accounts or PCs?</summary><p>Yes. Every account connected in NinjaTrader is recorded, and you can pair more than one PC to the same journal.</p></details>
@@ -593,6 +670,15 @@
     out.innerHTML = card('cond', v, 'If you can trade this account in NinjaTrader 8 (Connections menu), MGE Labs records it. Ask your broker or prop firm whether they offer a NinjaTrader 8 connection.');
   }
   q.addEventListener('input', show);
+  [].forEach.call(document.querySelectorAll('.bkx-chips button'), function (b) {
+    b.addEventListener('click', function () { q.value = b.textContent; show(); q.focus(); });
+  });
+  [].forEach.call(document.querySelectorAll('.bk-table tbody tr'), function (tr) {
+    tr.tabIndex = 0;
+    function pick() { q.value = tr.cells[0].textContent.replace(/\s*\(.*\)/, ''); show(); document.getElementById('broker-search').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    tr.addEventListener('click', pick);
+    tr.addEventListener('keydown', function (e) { if (e.key === 'Enter') pick(); });
+  });
 })();
 </script>
 
@@ -640,5 +726,6 @@
 <script src="/assets/js/option-a.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
 <script src="/assets/js/beta-card.js?v=3" defer></script>
+<script src="/assets/js/faq-v2.js?v=1" defer></script>
 </body>
 </html>

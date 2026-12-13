@@ -205,14 +205,18 @@
       } }
   ];
   var N = ITEMS.length, cur = -1;
-  rail.innerHTML = ITEMS.map(function (i, k) { return '<button type="button" data-k="' + k + '">' + i.tag + '</button>'; }).join('') + '<div class="lx-prog"><i></i></div><div class="lx-kb">Tabs, or the left and right arrow keys.</div>';
+  rail.innerHTML = ITEMS.map(function (i, k) { return '<button type="button" data-k="' + k + '">' + i.tag + '</button>'; }).join('') + '<div class="lx-prog"><i></i></div><div class="lx-seen" id="lx-seen" aria-live="polite"></div><div class="lx-kb">Scroll, tap the tabs, or use the arrow keys.</div>';
 
   function show(k) {
     if (k === cur) return; cur = k; seen[k] = 1;
     [].forEach.call(rail.querySelectorAll('button'), function (b, x) { b.classList.toggle('on', x === k); b.classList.toggle('done', !!seen[x] && x !== k); });
     var i = ITEMS[k];
     pane.innerHTML = '<span class="lx-tag">' + i.tag + '</span><h3 class="lx-title">' + i.title + '</h3><p class="lx-why">' + i.why + '</p><div class="lx-grid"><div>' + bullets(i) + '<p class="lx-fine lx-try">' + i.tip + '</p>' +
-      (k < N - 1 ? '<button type="button" class="lx-btn lx-next" data-go="' + (k + 1) + '">Next: ' + ITEMS[k + 1].tag.toLowerCase() + ' &rarr;</button>' : '') + '</div><div class="lx-vis" id="lx-vis"></div></div>';
+      (k < N - 1 ? '<button type="button" class="lx-btn lx-next" data-go="' + (k + 1) + '">Next: ' + ITEMS[k + 1].tag.toLowerCase() + ' &rarr;</button>' : '<a class="lx-btn lx-apply" href="#beta">Apply for the free 30-day beta &rarr;</a>') + '</div><div class="lx-vis" id="lx-vis"></div></div>';
+    pane.classList.remove('lx-anim'); void pane.offsetWidth; pane.classList.add('lx-anim');
+    var nSeen = 0; for (var q = 0; q < N; q++) if (seen[q]) nSeen++;
+    var se = document.getElementById('lx-seen');
+    if (se) se.innerHTML = nSeen >= N ? '<b>All ' + N + ' explored.</b> <a href="#beta">Apply &rarr;</a>' : '<b>' + nSeen + ' of ' + N + '</b> explored';
     i.mount(pane.querySelector('#lx-vis'));
     var nb = pane.querySelector('.lx-next'); if (nb) nb.onclick = function () { goTo(k + 1); };
   }
@@ -235,9 +239,15 @@
     var t0 = performance.now(), D = 650;
     (function step(now) { var o = Math.min(1, (now - t0) / D); setOpen(o * o * (3 - 2 * o)); if (o < 1) tween = requestAnimationFrame(step); })(t0);
   }
-  function goTo(k) {
+  var scrolly = false, hold = 0;
+  function goTo(k, fromScroll) {
     k = Math.max(0, Math.min(N - 1, k));
     open(); show(k); rail.style.setProperty('--pp', (((k + 1) / N) * 100) + '%');
+    if (scrolly && !fromScroll) {
+      hold = Date.now() + 900;
+      var tr = track.getBoundingClientRect(), span = tr.height - window.innerHeight;
+      window.scrollTo({ top: window.pageYOffset + tr.top + (k + 0.5) / N * span, behavior: reduce ? 'auto' : 'smooth' });
+    }
   }
   rail.addEventListener('click', function (e) { var b = e.target.closest ? e.target.closest('button') : null; if (b) goTo(+b.getAttribute('data-k')); });
   pill.addEventListener('click', function () { goTo(0); });
@@ -253,6 +263,34 @@
   track.hidden = false; section.classList.add('lx-on', 'lx-flow');
   if (compact) section.classList.add('lx-reduce');
   show(0); rail.style.setProperty('--pp', (100 / N) + '%');
+  /* Scroll steps (wide screens only): the card stays pinned while the page scrolls past it, and each stretch of
+     scrolling opens the next tab. Clicking a tab moves the page to that stretch, so scroll and clicks agree.
+     A skip link lets anyone jump past it. */
+  if (!compact && window.innerHeight >= 640) {
+    scrolly = true; section.classList.add('lx-scrolly'); track.style.setProperty('--n', N);
+    var skip = document.createElement('a'); skip.className = 'lx-skip'; skip.href = '#is-not'; skip.textContent = 'Skip the demo \u2193';
+    track.parentNode.insertBefore(skip, track.nextSibling);
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        var tr = track.getBoundingClientRect(), span = tr.height - window.innerHeight;
+        if (tr.top > window.innerHeight * 0.4 || tr.bottom < 0) return;
+        open();
+        if (Date.now() < hold) return;
+        var pr = Math.max(0, Math.min(0.999, -tr.top / span));
+        var k = Math.floor(pr * N); if (k !== cur) goTo(k, true);
+      });
+    }, { passive: true });
+  }
+  /* swipe between tabs on touch screens */
+  var sx = 0, sy = 0;
+  pane.addEventListener('touchstart', function (e) { if (e.target.closest && e.target.closest('input')) { sx = -1; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  pane.addEventListener('touchend', function (e) {
+    if (sx < 0) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   if ('IntersectionObserver' in window && !compact) {
     new IntersectionObserver(function (en, ob) { if (en[0].isIntersecting) { open(); ob.disconnect(); } }, { threshold: 0.6, rootMargin: '0px 0px -30% 0px' }).observe(card);
   } else { open(); }

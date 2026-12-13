@@ -468,6 +468,12 @@
   .site-foot .tm-notice { margin: 16px 0 0; font-size: 12px; line-height: 1.45; opacity: .7; }
   @media (max-width: 760px) { .site-foot .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; } }
 </style>
+<link rel="stylesheet" href="/assets/css/in-action-v2.css?v=1">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=1">
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=5">
+<link rel="stylesheet" href="/assets/css/light-v2.css?v=2">
+<script src="/assets/js/light-v2.js?v=2" defer></script>
+<script src="/assets/js/header-v2.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -498,34 +504,34 @@
     <header class="page-head">
       <h1>Indicators in action</h1>
       <p>Short replays of our tools on real NQ charts, recorded in NinjaTrader's playback. Press play on any clip (with music). They show how each tool reads the market, not whether it makes money.</p>
-      <p class="ia-disclosure" role="note" style="border:1px solid rgba(127,127,127,.35);border-left:3px solid #5aa9ff;border-radius:6px;padding:10px 12px;margin:12px 0 0;font-size:.9rem;opacity:.85">Before you watch: these are replays of past sessions. Any trade, win, loss or R shown is hypothetical and does not represent actual trading. Past performance is not necessarily indicative of future results. Trading futures involves substantial risk of loss.</p>
+      <p class="ia-disclosure" role="note">Before you watch: these are replays of past sessions. Any trade, win, loss or R shown is hypothetical and does not represent actual trading. Past performance is not necessarily indicative of future results. Trading futures involves substantial risk of loss.</p>
     </header>
 
     <section id="clips">
       <div class="clips">
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/bar-structure.jpg?v=3" src="assets/video/in-action/bar-structure.mp4?v=3" aria-label="Bar Structure on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Visual only</span><b>Bar Structure</b>Every bar numbered against the one before it (1, 2U, 2D, 3), the previous session's high as one line, and the same numbering for the higher time frames in the panel. A reading aid, not a signal.</figcaption>
+          <figcaption><span class="tagline t-visual">Visual only</span><b>Bar Structure</b>Every bar numbered against the one before it (1, 2U, 2D, 3), the previous session's high as one line, and the same numbering for the higher time frames in the panel. A reading aid, not a signal.</figcaption>
         </figure>
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/liquidity-heatmap.jpg?v=4" src="assets/video/in-action/liquidity-heatmap.mp4?v=3" aria-label="Liquidity Heatmap on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Context tool</span><b>Liquidity Heatmap</b>Sweeps of highs and lows marked as they happen, with the session's point of control, high-volume nodes and the volume profile on the right. Its mechanical sweep-reclaim rule showed no standalone edge in backtest; on the chart it is read as context.</figcaption>
+          <figcaption><span class="tagline t-context">Context tool</span><b>Liquidity Heatmap</b>Sweeps of highs and lows marked as they happen, with the session's point of control, high-volume nodes and the volume profile on the right. Its mechanical sweep-reclaim rule showed no standalone edge in backtest; on the chart it is read as context.</figcaption>
         </figure>
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/flowedge.jpg?v=3" src="assets/video/in-action/flowedge.mp4?v=3" aria-label="FlowEdge on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Indicator only</span><b>FlowEdge</b>Session VWAP bands, delta and pressure bubbles drawn bar by bar through the 6:30 AM PT open, with the cumulative delta strip below. It places no orders. The delta on played-back history is estimated from the candle; live bars use bid/ask.</figcaption>
+          <figcaption><span class="tagline t-ind">Indicator only</span><b>FlowEdge</b>Session VWAP bands, delta and pressure bubbles drawn bar by bar through the 6:30 AM PT open, with the cumulative delta strip below. It places no orders. The delta on played-back history is estimated from the candle; live bars use bid/ask.</figcaption>
         </figure>
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/marketcoach.jpg?v=3" src="assets/video/in-action/marketcoach.mp4?v=3" aria-label="MarketCoach V3.4.1 on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Forward test</span><b>MarketCoach V3.4.1</b>The context panel reads direction, phase and setup bar by bar until a confirmed long plan appears, to be executed by hand. Forward tested on a Sim account; no results claimed.</figcaption>
+          <figcaption><span class="tagline t-fwd">Forward test</span><b>MarketCoach V3.4.1</b>The context panel reads direction, phase and setup bar by bar until a confirmed long plan appears, to be executed by hand. Forward tested on a Sim account; no results claimed.</figcaption>
         </figure>
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/cscab-scanner.jpg?v=2" src="assets/video/in-action/cscab-scanner.mp4?v=3" aria-label="CSC / AB Scanner on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Traded by hand</span><b>CSC / AB Scanner</b>Confirmed Structural Continuation and Attrition Break signals marked with their entry levels and exits. The panel's replay tally is blurred: replayed chart history is not a result, and the coded rules found no backtest edge.</figcaption>
+          <figcaption><span class="tagline t-hand">Traded by hand</span><b>CSC / AB Scanner</b>Confirmed Structural Continuation and Attrition Break signals marked with their entry levels and exits. The panel's replay tally is blurred: replayed chart history is not a result, and the coded rules found no backtest edge.</figcaption>
         </figure>
         <figure class="panel clip">
           <video controls loop playsinline preload="none" poster="assets/img/in-action/deviation-reversal.jpg?v=3" src="assets/video/in-action/deviation-reversal.mp4?v=3" aria-label="Deviation Reversal on a 5-minute NQ chart, played back"></video>
-          <figcaption><span class="tagline">Visual aid</span><b>Deviation Reversal</b>Session VWAP (gold) with bands two standard deviations out. It waits for a stretch beyond a band plus a reversal bar. Its mechanical backtest was negative; it stays on the chart only as a picture of how far price has stretched.</figcaption>
+          <figcaption><span class="tagline t-visual">Visual aid</span><b>Deviation Reversal</b>Session VWAP (gold) with bands two standard deviations out. It waits for a stretch beyond a band plus a reversal bar. Its mechanical backtest was negative; it stays on the chart only as a picture of how far price has stretched.</figcaption>
         </figure>
       </div>
       <p class="gallery-note">Recorded in playback on past sessions. A signal firing shows the machinery works; it does not show an edge.</p>

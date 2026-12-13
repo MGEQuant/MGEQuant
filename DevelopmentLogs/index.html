@@ -3,7 +3,9 @@ layout: default
 title: "Development Logs"
 ---
 
+{% assign dl_count = site.pages | where_exp: "p", "p.url contains '/DevelopmentLogs/'" | size | minus: 1 %}
 <div class="devlog-header">
+  <span class="dl-badge"><i></i> Build journal · {{ dl_count }} logs</span>
   <h1>Development Logs</h1>
   <p class="devlog-subtitle">What we built, tested, and learned — including what failed.</p>
 </div>
@@ -55,7 +57,7 @@ title: "Development Logs"
         {% endif %}
         <div class="devlog-card-footer">
           <span class="devlog-read-time" data-content="{{ p.content | strip_html | escape }}"></span>
-          <span class="devlog-arrow" aria-hidden="true">→</span>
+          <span class="devlog-arrow" aria-hidden="true">Read log →</span>
         </div>
       </a>
     </article>
@@ -124,6 +126,45 @@ title: "Development Logs"
     .filter-chips::-webkit-scrollbar { display: none; }
     .devlog-grid { grid-template-columns: 1fr; }
   }
+
+  /* ---- v2: modern restyle ---- */
+  .wrap, .site-nav { max-width: 1180px; }
+  .devlog-header { position: relative; overflow: hidden; padding: 34px 32px 30px; border-radius: 18px; background: linear-gradient(160deg,#121b2b 0%,#070b14 100%); border: 1px solid rgba(59,139,255,.28); border-bottom: 3px solid #3b8bff; box-shadow: 0 3px 0 #05080f, 0 18px 40px -24px rgba(59,139,255,.65); }
+  .devlog-header::before { content:""; position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(59,139,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(59,139,255,.08) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 80% 0%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 80% 0%, #000 10%, transparent 70%); }
+  .devlog-header > * { position: relative; }
+  .devlog-header h1 { color: #f2f5f9; }
+  .devlog-subtitle { color: #c3ccd8; }
+  .dl-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8cc6ff; background: rgba(59,139,255,.12); border: 1px solid rgba(59,139,255,.4); }
+  .dl-badge i { width: 7px; height: 7px; border-radius: 50%; background: #3b8bff; box-shadow: 0 0 0 0 rgba(59,139,255,.7); animation: dlpulse 2s infinite; }
+  @keyframes dlpulse { 70% { box-shadow: 0 0 0 8px rgba(59,139,255,0); } 100% { box-shadow: 0 0 0 0 rgba(59,139,255,0); } }
+
+  .search-box input { padding-top: 14px; padding-bottom: 14px; border-radius: 14px; box-shadow: inset 0 2px 4px rgba(0,0,0,.18), 0 2px 0 rgba(0,0,0,.25); }
+  .search-box input:focus { border-color: #3b8bff; box-shadow: 0 0 0 3px rgba(59,139,255,.25), 0 8px 24px -12px rgba(59,139,255,.8); }
+  .filter-chip { box-shadow: 0 2px 0 rgba(0,0,0,.25); }
+  .filter-chip.active, .filter-chip[aria-pressed="true"] { background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 3px 0 #0d4aa8, 0 8px 18px -8px rgba(59,139,255,.8); }
+
+  .devlog-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 20px; }
+  .devlog-card { --cat: #3b8bff; opacity: 1 !important; border-top: 3px solid var(--cat); box-shadow: 0 3px 0 rgba(0,0,0,.35); }
+  .devlog-card[data-category="MarketCoach"] { --cat: #22c55e; }
+  .devlog-card[data-category="QAX"] { --cat: #f5a524; }
+  .devlog-card[data-category="Strategies"] { --cat: #ef4444; }
+  .devlog-card[data-category="Indicators"] { --cat: #8b5cf6; }
+  .devlog-card[data-category="Platform"] { --cat: #9aa6b6; }
+  .devlog-card::before { content:""; position:absolute; inset:0 0 auto 0; height: 90px; pointer-events:none; background: linear-gradient(180deg, color-mix(in oklab, var(--cat) 14%, transparent), transparent); }
+  .devlog-card-link { position: relative; display: flex; flex-direction: column; }
+  .devlog-excerpt { flex: 1; }
+  .devlog-card:hover { transform: translateY(-5px); border-color: var(--cat); box-shadow: 0 3px 0 rgba(0,0,0,.35), 0 18px 36px -18px color-mix(in oklab, var(--cat) 80%, transparent); }
+  .devlog-card:hover .devlog-title { color: var(--cat); }
+  .devlog-arrow { font-size: 13px; font-weight: 700; color: var(--cat); }
+  .devlog-card:hover .devlog-arrow { color: var(--cat); }
+
+  @media (max-width: 1100px) { .devlog-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+  @media (max-width: 720px) {
+    .devlog-header { padding: 24px 20px; }
+    .devlog-grid { grid-template-columns: 1fr; }
+    .search-box { min-width: 0; }
+  }
+  @media (hover: none) { .devlog-card:hover { transform: none; } }
 </style>
 
 <script>

@@ -417,7 +417,7 @@
   main section { margin-top: 44px; }
 </style>
 <link rel="stylesheet" href="/assets/css/faq-bot.css?v=4">
-<link rel="stylesheet" href="/assets/css/labs-cards.css?v=4">
+<link rel="stylesheet" href="/assets/css/labs-cards.css?v=5">
 
 <style>
   .labs-feature { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:22px; align-items:start; padding:18px; margin-bottom:26px; }
@@ -465,6 +465,194 @@
   .site-foot .tm-notice { margin: 16px 0 0; font-size: 12px; line-height: 1.45; opacity: .7; }
   @media (max-width: 760px) { .site-foot .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; } }
 </style>
+<style>
+  /* Labs hero v2 */
+  .lbx-hero { position: relative; display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: 28px; align-items: center; margin: 18px 0 26px; padding: 34px 32px !important; border-radius: 18px; overflow: hidden;
+    background: linear-gradient(160deg,#121b2b 0%,#070b14 100%); border: 1px solid rgba(59,139,255,.28); border-bottom: 3px solid #3b8bff; box-shadow: 0 3px 0 #05080f, 0 18px 40px -24px rgba(59,139,255,.65); }
+  .lbx-hero::before { content:""; position:absolute; inset:0; pointer-events:none; background-image: linear-gradient(rgba(59,139,255,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(59,139,255,.08) 1px, transparent 1px); background-size: 28px 28px; -webkit-mask-image: radial-gradient(ellipse at 90% 10%, #000 10%, transparent 70%); mask-image: radial-gradient(ellipse at 90% 10%, #000 10%, transparent 70%); }
+  .lbx-hero > * { position: relative; }
+  .lbx-hero h1 { color: #f2f5f9 !important; font-size: clamp(2rem, 1.3rem + 2.6vw, 3.1rem) !important; margin-bottom: 10px !important; }
+  .lbx-lead { color: #c3ccd8 !important; font-size: 1.08rem; line-height: 1.6; }
+  .lbx-badge { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 14px; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8cc6ff; background: rgba(59,139,255,.12); border: 1px solid rgba(59,139,255,.4); }
+  .lbx-badge i { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; animation: lbxp 2s infinite; }
+  @keyframes lbxp { 0% { box-shadow: 0 0 0 0 rgba(34,197,94,.7); } 70%,100% { box-shadow: 0 0 0 8px rgba(34,197,94,0); } }
+  .lbx-hero .lx-cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0 14px; }
+  .lbx-hero .labs-cta { margin: 0; padding: 12px 18px; border-radius: 12px; background: linear-gradient(180deg,#4d9bff,#1668dc); color: #fff; box-shadow: 0 3px 0 #0d4aa8, 0 10px 22px -10px rgba(59,139,255,.9); transition: transform .15s ease; }
+  .lbx-hero .labs-cta.lx-ghost { background: rgba(255,255,255,.05); color: #f2f5f9; border: 1px solid rgba(255,255,255,.22); box-shadow: 0 3px 0 #05080f; }
+  .lbx-hero .labs-cta:hover { transform: translateY(-2px); }
+  .lbx-hero .tm-pointer { margin: 0 !important; font-size: 12px; line-height: 1.5; color: #9aa6b6 !important; max-width: 60ch; }
+
+  .lbx-mock { perspective: 1100px; }
+  .lbx-win { padding: 14px; border-radius: 16px; background: linear-gradient(180deg,#151f30,#0a101b); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 6px 0 #05080f, 0 30px 60px -28px rgba(59,139,255,.9); transform: rotateY(-14deg) rotateX(6deg); transform-origin: left center; transition: transform .4s ease; }
+  .lbx-mock:hover .lbx-win { transform: rotateY(-4deg) rotateX(2deg); }
+  .lbx-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 12px; }
+  .lbx-bar span { width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.2); }
+  .lbx-bar em { margin-left: 8px; font-style: normal; font-size: 12px; font-weight: 700; color: #c3ccd8; }
+  .lbx-bar b { margin-left: auto; padding: 2px 8px; border-radius: 999px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #e9c98e; background: rgba(245,165,36,.12); border: 1px solid rgba(245,165,36,.4); }
+  .lbx-tiles { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; }
+  .lbx-tiles div { padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); }
+  .lbx-tiles small { display: block; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; color: #9aa6b6; }
+  .lbx-tiles strong { font-size: 1.2rem; color: #f2f5f9; font-variant-numeric: tabular-nums; }
+  .lbx-chart { display: block; width: 100%; height: 100px; margin: 10px 0 6px; }
+  .lbx-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .lbx-rows li { display: flex; align-items: center; gap: 8px; margin: 0; padding: 7px 10px; border-radius: 8px; font-size: 12px; color: #c3ccd8; background: rgba(255,255,255,.03); }
+  .lbx-rows em { margin-left: auto; font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .lbx-rows .dot { width: 7px; height: 7px; border-radius: 50%; }
+  .dot.g { background: #22c55e; } .dot.r { background: #ef4444; }
+  .lbx-hero .up { color: #4ade80; } .lbx-hero .dn { color: #f87171; }
+  .lbx-cap { margin: 12px 0 0 !important; font-size: 11px; text-align: center; color: #9aa6b6 !important; }
+
+  @media (max-width: 860px) {
+    .lbx-hero { grid-template-columns: 1fr; padding: 24px 20px !important; }
+    .lbx-win { transform: none; }
+    .lbx-mock { max-width: 460px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lbx-win { transition: none; } }
+</style>
+<style>
+  .lbx-trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; padding: 0; list-style: none; }
+  .lbx-trust li { margin: 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: #c3ccd8; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); }
+  .lbx-trust li::before { content: "\2713"; color: #4ade80; font-weight: 800; }
+  .lbx-member { margin: 0 0 12px !important; font-size: 13.5px; color: #9aa6b6 !important; }
+  .lbx-member a { color: #8cc6ff; font-weight: 700; text-decoration: none; }
+  .lbx-member a:hover { text-decoration: underline; }
+  .lbx-beta { position: relative; border: 1px solid rgba(59,139,255,.45) !important; border-top: 3px solid #3b8bff !important; box-shadow: 0 3px 0 #05080f, 0 24px 48px -26px rgba(59,139,255,.9) !important; scroll-margin-top: 80px; }
+  .lbx-beta:target, #beta:target .lbx-beta { animation: lbxflash 1.6s ease 1; }
+  @keyframes lbxflash { 0%,100% { box-shadow: 0 3px 0 #05080f, 0 24px 48px -26px rgba(59,139,255,.9); } 30% { box-shadow: 0 3px 0 #05080f, 0 0 0 4px rgba(59,139,255,.55); } }
+  #beta { scroll-margin-top: 80px; }
+
+  .lbx-sticky { position: fixed; left: 50%; bottom: 16px; z-index: 60; display: flex; align-items: center; gap: 14px; max-width: calc(100vw - 24px); padding: 10px 10px 10px 16px; border-radius: 14px;
+    background: linear-gradient(160deg,#121b2b,#070b14); border: 1px solid rgba(59,139,255,.45); box-shadow: 0 4px 0 #05080f, 0 18px 40px -18px rgba(59,139,255,.9);
+    transform: translate(-50%, 140%); opacity: 0; transition: transform .3s ease, opacity .3s ease; }
+  .lbx-sticky.on { transform: translate(-50%, 0); opacity: 1; }
+  .lbx-sticky span { font-size: 14px; color: #c3ccd8; }
+  .lbx-sticky span b { color: #f2f5f9; }
+  .lbx-sticky a { flex: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; color: #fff; text-decoration: none; background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 3px 0 #0d4aa8; }
+  .lbx-sticky button { flex: none; width: 32px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: #9aa6b6; font-size: 18px; cursor: pointer; }
+  @media (max-width: 640px) { .lbx-sticky { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateY(140%); max-width: none; } .lbx-sticky.on { transform: none; } .lbx-sticky span { font-size: 13px; } }
+  @media (prefers-reduced-motion: reduce) { .lbx-sticky { transition: none; } }
+</style>
+<style>
+  @keyframes bxin { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  /* quiz in brand blue, raised buttons */
+  #beta .mbq { margin-top: 18px; padding: 20px; border-radius: 16px; background: linear-gradient(160deg,#121b2b,#070b14); border: 1px solid rgba(59,139,255,.4); box-shadow: 0 4px 0 #05080f, 0 20px 40px -26px rgba(59,139,255,.9); }
+  #beta .mbq-k { color: #8cc6ff; }
+  #beta .mbq h4 { color: #f2f5f9; font-size: 1.2rem; }
+  #beta .mbq-steps i { background: rgba(255,255,255,.1) !important; height: 6px !important; border-radius: 3px !important; }
+  #beta .mbq-steps i.on { background: linear-gradient(90deg,#4d9bff,#1668dc) !important; box-shadow: 0 0 10px rgba(59,139,255,.7); }
+  #beta .mbq-q { color: #f2f5f9; font-size: 1.05rem; }
+  #beta .mbq-body { animation: bxin .3s ease; }
+  #beta .mbq-o { display: flex; flex-wrap: wrap; gap: 10px; }
+  #beta .mbq-o button { min-height: 46px; padding: 10px 20px; border-radius: 12px; font-weight: 700; font-size: 15px; color: #f2f5f9; cursor: pointer;
+    background: linear-gradient(180deg,#1d2a40,#121b2b); border: 1px solid rgba(59,139,255,.4); box-shadow: 0 3px 0 #05080f; transition: transform .12s ease, background .15s ease, box-shadow .12s ease; }
+  #beta .mbq-o button:hover { background: linear-gradient(180deg,#4d9bff,#1668dc); border-color: transparent; box-shadow: 0 3px 0 #0d4aa8, 0 8px 18px -8px rgba(59,139,255,.9); }
+  #beta .mbq-o button:active { transform: translateY(3px); box-shadow: 0 0 0 #0d4aa8; }
+  #beta .mbq-fit { color: #4ade80; font-weight: 800; font-size: 1.1rem; }
+  #beta .mbq-copy-main { background: linear-gradient(180deg,#4d9bff,#1668dc) !important; color: #fff !important; border: 0 !important; border-radius: 10px !important; box-shadow: 0 3px 0 #0d4aa8 !important; padding: 10px 16px !important; font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { #beta .mbq-body { animation: none; } }
+</style>
+<style>
+  .isx { gap: 20px !important; margin: 18px 0 30px !important; }
+  .isx-card { --c: #3b8bff; position: relative; overflow: hidden; padding: 22px 22px 18px; border-radius: 16px; background: linear-gradient(165deg,#151f30 0%,#0a101b 100%); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid var(--c); box-shadow: 0 4px 0 #05080f, 0 20px 40px -28px color-mix(in oklab, var(--c) 90%, transparent); transition: transform .2s ease, box-shadow .2s ease; }
+  .isx-card::before { content:""; position:absolute; inset:0 0 auto 0; height: 90px; pointer-events:none; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 14%, transparent), transparent); }
+  .isx-card > * { position: relative; }
+  .isx-no { --c: #ef4444; }
+  .isx-card:hover { transform: translateY(-4px); box-shadow: 0 4px 0 #05080f, 0 26px 46px -24px color-mix(in oklab, var(--c) 90%, transparent); }
+  .isx-h { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .isx-h h3 { margin: 0; color: #f2f5f9; font-size: 1.2rem; }
+  .isx-ico { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 10px; font-weight: 800; color: #fff; background: var(--c); box-shadow: 0 3px 0 color-mix(in oklab, var(--c) 50%, #000); }
+  .isx ul { list-style: none; margin: 0 !important; padding: 0 !important; display: grid; gap: 8px; }
+  .isx li { display: flex; gap: 10px; margin: 0 !important; padding: 10px 12px; border-radius: 10px; color: #c3ccd8; background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.06); line-height: 1.5; }
+  .isx-yes li::before { content: "\2713"; flex: none; color: #4ade80; font-weight: 800; }
+  .isx-no li::before { content: "\2715"; flex: none; color: #f87171; font-weight: 800; }
+  @media (hover: none) { .isx-card:hover { transform: none; } }
+
+  /* no empty gap under the pinned demo: the stage is only as tall as the card */
+  section.lx.lx-scrolly .lx-track { height: calc(var(--n, 7) * 60vh + 600px) !important; }
+  section.lx.lx-scrolly .lx-stage { top: max(12px, calc(50vh - var(--h, 560px) / 2 - 12px)) !important; height: calc(var(--h, 86px) + 24px) !important; }
+  section.lx .lx-skip { margin-top: 14px; }
+</style>
+<style>
+  /* steps timeline */
+  .stx { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; margin: 18px 0 10px; padding: 0; list-style: none; counter-reset: none; }
+  .stx::before { content: ""; position: absolute; left: 12%; right: 12%; top: 31px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(59,139,255,.15), #3b8bff, rgba(59,139,255,.15)); box-shadow: 0 0 12px rgba(59,139,255,.6); transform-origin: left; transform: scaleX(var(--line, 0)); transition: transform 1.1s ease; }
+  .stx.in::before { --line: 1; }
+  .stx-step { position: relative; margin: 0; display: flex; flex-direction: column; align-items: center; text-align: center; opacity: 0; transform: translateY(16px); transition: opacity .5s ease var(--d), transform .5s ease var(--d); }
+  .stx.in .stx-step { opacity: 1; transform: none; }
+  .stx-num { position: relative; z-index: 1; display: inline-flex; width: 64px; height: 64px; align-items: center; justify-content: center; border-radius: 18px; color: #fff; background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 4px 0 #0d4aa8, 0 14px 26px -10px rgba(59,139,255,.9); transition: transform .2s ease; }
+  .stx-num svg { width: 28px; height: 28px; }
+  .stx-num b { position: absolute; top: -8px; right: -8px; display: inline-flex; width: 24px; height: 24px; align-items: center; justify-content: center; border-radius: 50%; font-size: 12px; color: #070b14; background: #f2f5f9; box-shadow: 0 2px 0 #9aa6b6; }
+  .stx-body { margin-top: 14px; padding: 16px; width: 100%; flex: 1; border-radius: 14px; background: linear-gradient(165deg,#151f30,#0a101b); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 3px 0 #05080f; transition: transform .2s ease, border-color .2s ease; }
+  .stx-body h3 { margin: 6px 0 8px; color: #f2f5f9; font-size: 1.1rem; }
+  .stx-body p { margin: 0; color: #c3ccd8; font-size: .93rem; line-height: 1.55; }
+  .stx-step:hover .stx-num { transform: translateY(-4px) rotate(-4deg); }
+  .stx-step:hover .stx-body { transform: translateY(-3px); border-color: rgba(59,139,255,.5); }
+  @media (max-width: 900px) {
+    .stx { grid-template-columns: 1fr; gap: 14px; }
+    .stx::before { left: 31px; right: auto; top: 20px; bottom: 20px; width: 3px; height: auto; transform-origin: top; transform: scaleY(var(--line, 0)); }
+    .stx-step { flex-direction: row; align-items: flex-start; text-align: left; gap: 14px; }
+    .stx-body { margin-top: 0; }
+  }
+
+  /* pricing */
+  .prx { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 18px 0 10px; align-items: stretch; }
+  .prx-card { position: relative; display: flex; flex-direction: column; padding: 24px; border-radius: 18px; background: linear-gradient(165deg,#151f30,#0a101b); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 4px 0 #05080f; transition: transform .2s ease, box-shadow .2s ease; }
+  .prx-card:hover { transform: translateY(-5px); box-shadow: 0 4px 0 #05080f, 0 26px 46px -24px rgba(59,139,255,.8); }
+  .prx-best { border: 1px solid rgba(59,139,255,.6); border-top: 3px solid #3b8bff; box-shadow: 0 4px 0 #05080f, 0 24px 50px -24px rgba(59,139,255,.95); }
+  .prx-ribbon { position: absolute; top: -13px; right: 20px; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 3px 0 #0d4aa8; }
+  .prx-card .labs-badge { align-self: flex-start; }
+  .prx-card .amt { margin: 10px 0 6px; font-size: 40px; font-weight: 800; color: #f2f5f9; letter-spacing: -.01em; }
+  .prx-card .amt small { font-size: 15px; font-weight: 600; color: #9aa6b6; }
+  .prx-card > p { margin: 0 0 14px; color: #c3ccd8; line-height: 1.55; }
+  .prx-f { list-style: none; margin: 0 0 18px; padding: 14px 0 0; border-top: 1px solid rgba(255,255,255,.1); display: grid; gap: 8px; flex: 1; }
+  .prx-f li { margin: 0; display: flex; gap: 10px; color: #c3ccd8; font-size: .95rem; }
+  .prx-f li::before { content: "\2713"; color: #4ade80; font-weight: 800; }
+  .prx-cta { display: block; text-align: center; padding: 12px 16px; border-radius: 12px; font-weight: 700; color: #fff; text-decoration: none; background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 3px 0 #0d4aa8, 0 10px 22px -10px rgba(59,139,255,.9); transition: transform .12s ease; }
+  .prx-cta.prx-ghost { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.22); box-shadow: 0 3px 0 #05080f; }
+  .prx-cta:hover { transform: translateY(-2px); }
+  .prx-cta:active { transform: translateY(2px); }
+  @media (max-width: 760px) { .prx { grid-template-columns: 1fr; gap: 26px; } }
+  @media (hover: none) { .prx-card:hover, .stx-step:hover .stx-body, .stx-step:hover .stx-num { transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .stx-step, .stx::before { transition: none; } }
+</style>
+<style>
+  .fqx-search { position: relative; display: flex; align-items: center; margin: 14px 0 16px; max-width: 520px; }
+  .fqx-search svg { position: absolute; left: 14px; width: 18px; height: 18px; color: var(--text-dim); pointer-events: none; }
+  .fqx-search input { width: 100%; padding: 13px 90px 13px 42px; border-radius: 12px; font: inherit; color: var(--silver); background: var(--bg-panel); border: 1px solid var(--border); box-shadow: inset 0 2px 4px rgba(0,0,0,.18); }
+  .fqx-search input:focus { outline: none; border-color: #3b8bff; box-shadow: 0 0 0 3px rgba(59,139,255,.25); }
+  .fqx-search span { position: absolute; right: 14px; font-size: 12px; color: var(--text-dim); }
+  #faq .labs-faq { counter-increment: fq; padding: 0 !important; margin: 10px 0 !important; border-radius: 14px !important; overflow: hidden; background: linear-gradient(165deg,#151f30,#0a101b) !important; border: 1px solid rgba(255,255,255,.1) !important; box-shadow: 0 3px 0 #05080f; transition: border-color .2s ease, box-shadow .2s ease, transform .15s ease; }
+  #faq { counter-reset: fq; }
+  #faq .labs-faq:hover { border-color: rgba(59,139,255,.45) !important; }
+  #faq .labs-faq[open] { border-color: rgba(59,139,255,.6) !important; border-left: 3px solid #3b8bff !important; box-shadow: 0 3px 0 #05080f, 0 18px 36px -22px rgba(59,139,255,.9); }
+  #faq .labs-faq summary { list-style: none; display: flex; align-items: center; gap: 14px; padding: 15px 16px; color: #f2f5f9 !important; font-size: 1rem; }
+  #faq .labs-faq summary::-webkit-details-marker { display: none; }
+  #faq .labs-faq summary::before { content: counter(fq, decimal-leading-zero); flex: none; display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; border-radius: 10px; font: 700 12px/1 ui-monospace,Consolas,monospace; color: #8cc6ff; background: rgba(59,139,255,.12); border: 1px solid rgba(59,139,255,.35); }
+  #faq .labs-faq summary::after { content: "+"; margin-left: auto; flex: none; display: inline-flex; width: 30px; height: 30px; align-items: center; justify-content: center; border-radius: 50%; font-size: 20px; font-weight: 400; color: #8cc6ff; border: 1px solid rgba(255,255,255,.15); transition: transform .25s ease, background .2s ease, color .2s ease; }
+  #faq .labs-faq[open] summary::after { transform: rotate(45deg); background: linear-gradient(180deg,#4d9bff,#1668dc); color: #fff; border-color: transparent; }
+  #faq .labs-faq summary:active { transform: scale(.99); }
+  #faq .labs-faq > p { margin: 0 !important; padding: 0 16px 16px 64px; color: #c3ccd8; line-height: 1.65; animation: fqin .3s ease; }
+  #faq .labs-faq > p a { color: #8cc6ff; }
+  @keyframes fqin { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  #faq .fq-pill { display: inline-block; margin-right: 8px; padding: 1px 9px; border-radius: 999px; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+  .fq-no { color: #f87171; background: rgba(239,68,68,.12); border: 1px solid rgba(239,68,68,.4); }
+  .fq-yes { color: #4ade80; background: rgba(34,197,94,.12); border: 1px solid rgba(34,197,94,.4); }
+  .fq-ny { color: #f5c26b; background: rgba(245,165,36,.12); border: 1px solid rgba(245,165,36,.4); }
+  .fqx-none { margin: 10px 0; color: var(--text-dim); }
+  .fqx-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 0 6px; padding: 18px 20px; border-radius: 16px; background: linear-gradient(160deg,#121b2b,#070b14); border: 1px solid rgba(59,139,255,.35); box-shadow: 0 3px 0 #05080f; }
+  .fqx-ask b { display: block; color: #f2f5f9; font-size: 1.05rem; }
+  .fqx-ask span { color: #9aa6b6; font-size: .92rem; }
+  .fqx-ask a { padding: 11px 18px; border-radius: 12px; font-weight: 700; color: #fff; text-decoration: none; background: linear-gradient(180deg,#4d9bff,#1668dc); box-shadow: 0 3px 0 #0d4aa8; }
+  #faq .labs-legal a { padding: 5px 12px; border-radius: 999px; text-decoration: none; border: 1px solid var(--border); background: var(--bg-panel); }
+  #faq .labs-legal a:hover { border-color: #3b8bff; }
+  @media (max-width: 600px) { #faq .labs-faq > p { padding-left: 16px; } #faq .labs-faq summary { font-size: .95rem; } }
+  @media (prefers-reduced-motion: reduce) { #faq .labs-faq > p { animation: none; } }
+</style>
+<link rel="stylesheet" href="/assets/css/chrome.css?v=1">
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=5">
+<link rel="stylesheet" href="/assets/css/light-v2.css?v=2">
+<script src="/assets/js/light-v2.js?v=2" defer></script>
+<script src="/assets/js/header-v2.js?v=3" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -492,16 +680,43 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">MGE Labs</li></ol></nav>
   </div>
   <main class="container" id="main" tabindex="-1">
-    <header class="page-head">
-      <h1>MGE Labs</h1>
-      <p>A private trade journal for NinjaTrader 8. Every closed trade on your PCs lands in one journal, measured in R when the trade had a stop.</p>
-      <p class="tm-pointer" style="font-size:13px;opacity:.7;margin:8px 0 0">MGE Labs is independent software. NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC, which does not endorse or approve it (full notice at the foot of this page).</p>
-      <div class="lx-cta-row"><a class="labs-cta" href="#journal">See why it's worth having</a><a class="labs-cta lx-ghost" href="https://journal.mgequant.com/" target="_blank" rel="noopener">Enter MGE Labs &rarr;</a></div>
+    <header class="page-head lbx-hero">
+      <div class="lbx-copy">
+        <span class="lbx-badge"><i></i> Private beta &middot; NinjaTrader 8</span>
+        <h1>MGE Labs</h1>
+        <p class="lbx-lead">A private trade journal for NinjaTrader 8. Every closed trade on your PCs lands in one journal, measured in R when the trade had a stop.</p>
+        <div class="lx-cta-row"><a class="labs-cta" href="#beta">Apply for the free 30-day beta</a><a class="labs-cta lx-ghost" href="#journal">See why it's worth having</a></div>
+        <ul class="lbx-trust"><li>30 days free</li><li>No card needed</li><li>Export your journal anytime</li><li>Reply within 5 working days</li></ul>
+        <p class="lbx-member">Already a tester? <a href="https://journal.mgequant.com/" target="_blank" rel="noopener">Enter MGE Labs &rarr;</a></p>
+        <p class="tm-pointer">MGE Labs is independent software. NinjaTrader&reg; is a registered trademark of NinjaTrader Group, LLC, which does not endorse or approve it (full notice at the foot of this page).</p>
+      </div>
+      <div class="lbx-mock" aria-hidden="true">
+        <div class="lbx-win">
+          <div class="lbx-bar"><span></span><span></span><span></span><em>Journal</em><b>Sample</b></div>
+          <div class="lbx-tiles">
+            <div><small>Trades</small><strong>42</strong></div>
+            <div><small>Avg R</small><strong class="up">+0.31</strong></div>
+            <div><small>PCs synced</small><strong>2</strong></div>
+          </div>
+          <svg class="lbx-chart" viewBox="0 0 300 110" preserveAspectRatio="none">
+            <defs><linearGradient id="lbxg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b8bff" stop-opacity=".45"/><stop offset="1" stop-color="#3b8bff" stop-opacity="0"/></linearGradient></defs>
+            <line x1="0" y1="70" x2="300" y2="70" stroke="rgba(255,255,255,.15)" stroke-dasharray="4 4"/>
+            <path d="M0 74 L20 70 L40 78 L60 66 L80 70 L100 58 L120 62 L140 50 L160 56 L180 44 L200 52 L220 38 L240 42 L260 30 L280 34 L300 24 L300 110 L0 110Z" fill="url(#lbxg)"/>
+            <path d="M0 74 L20 70 L40 78 L60 66 L80 70 L100 58 L120 62 L140 50 L160 56 L180 44 L200 52 L220 38 L240 42 L260 30 L280 34 L300 24" fill="none" stroke="#4d9bff" stroke-width="2.5"/>
+          </svg>
+          <ul class="lbx-rows">
+            <li><span class="dot g"></span>NQ &middot; Long<em class="up">+1.8R</em></li>
+            <li><span class="dot r"></span>NQ &middot; Short<em class="dn">&minus;1.0R</em></li>
+            <li><span class="dot g"></span>ES &middot; Long<em class="up">+0.6R</em></li>
+          </ul>
+        </div>
+        <p class="lbx-cap">Made-up numbers for illustration, not results.</p>
+      </div>
     </header>
-    <section id="beta"><div class="panel beta-call"><span class="labs-num">TESTERS WANTED</span><h3 class="beta-title">Test MGE Labs free for 30 days</h3><p class="beta-lead">Test a trade journal built for NinjaTrader 8 traders. Free, no card needed. Software only: no signals, no advice. It suits you if you trade at least a few times a week and can send us a short written answer each week. We start with a small group: apply below, and if we invite you, we e-mail you a sign-up link.</p><div class="beta-grid"><div class="beta-col"><div class="beta-head"><span class="beta-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><circle cx="4.8" cy="10" r="2"/><circle cx="19.2" cy="10" r="2"/></svg></span><h3>What you will see</h3></div><ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every closed trade from every PC in one journal, without typing</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Which of your setups beat random entries, from your own past trades</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>How close you are to the limits you set for your prop accounts, before you reach them</span></li></ul></div><div class="beta-col"><div class="beta-head"><span class="beta-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/></svg></span><h3>What testers get</h3></div><ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>30 days free: the journal with Setup Review, Payout Guard and Fees &amp; Payouts</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We read every report and tell you what we changed</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A direct line to us: we reply within 5 working days</span></li></ul></div></div><p class="beta-lead" style="margin-top:10px">The 30 days start when you set your password. After that your journal stays readable and you can export it; nothing is charged.</p><div id="beta-quiz"></div><p class="beta-lead" style="margin-top:14px">Or e-mail <a href="mailto:support@mgequant.com?subject=beta">support@mgequant.com</a> with the subject &ldquo;beta&rdquo;. We send a few short questions when we reply. Please do not send account names, numbers or screenshots.</p><p class="beta-lead" style="font-size:.85rem;opacity:.8">We use your e-mail and answers only to pick testers and reply, and we delete them if you are not invited.</p></div></section>
+    <section id="beta"><div class="panel beta-call lbx-beta"><span class="labs-num">TESTERS WANTED</span><h3 class="beta-title">Test MGE Labs free for 30 days</h3><p class="beta-lead">Test a trade journal built for NinjaTrader 8 traders. Free, no card needed. Software only: no signals, no advice. It suits you if you trade at least a few times a week and can send us a short written answer each week. We start with a small group: apply below, and if we invite you, we e-mail you a sign-up link.</p><div class="beta-grid"><div class="beta-col"><div class="beta-head"><span class="beta-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19c.6-3.4 3.2-5 6.5-5s5.9 1.6 6.5 5"/><circle cx="4.8" cy="10" r="2"/><circle cx="19.2" cy="10" r="2"/></svg></span><h3>What you will see</h3></div><ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every closed trade from every PC in one journal, without typing</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Which of your setups beat random entries, from your own past trades</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>How close you are to the limits you set for your prop accounts, before you reach them</span></li></ul></div><div class="beta-col"><div class="beta-head"><span class="beta-ico"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l4 5-9 11L3 9z"/><path d="M3 9h18M9.5 4L8 9l4 11 4-11-1.5-5"/></svg></span><h3>What testers get</h3></div><ul><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>30 days free: the journal with Setup Review, Payout Guard and Fees &amp; Payouts</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>We read every report and tell you what we changed</span></li><li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>A direct line to us: we reply within 5 working days</span></li></ul></div></div><p class="beta-lead" style="margin-top:10px">The 30 days start when you set your password. After that your journal stays readable and you can export it; nothing is charged.</p><div id="beta-quiz"></div><p class="beta-lead" style="margin-top:14px">Or e-mail <a href="mailto:support@mgequant.com?subject=beta">support@mgequant.com</a> with the subject &ldquo;beta&rdquo;. We send a few short questions when we reply. Please do not send account names, numbers or screenshots.</p><p class="beta-lead" style="font-size:.85rem;opacity:.8">We use your e-mail and answers only to pick testers and reply, and we delete them if you are not invited.</p></div></section>
 
     <section id="journal" class="lx">
-      <div class="sec-head"><div><h2>Why it's worth having</h2><p>The journal opens as you reach it. Click through the tabs and try each demo. Sample numbers only.</p></div></div>
+      <div class="sec-head"><div><h2>Why it's worth having</h2><p>Scroll and each part of the journal opens in turn, or tap the tabs. Try every demo. Sample numbers only.</p></div></div>
       <div class="lx-static">
         <div class="panel"><span class="labs-num">01 · JOURNAL</span><h3>Every trade, every PC, without typing</h3><p>You trade on more than one PC or account. This gives you one record that fills itself in.</p></div>
         <div class="panel"><span class="labs-num">02 · SETUP REVIEW</span><h3>How each of your setups compares with random entries, after recorded commissions. Based on your past trades only.</h3><p>A good week doesn't tell you if a setup is better than chance. Setup Review compares each one with random entries taken at the same moments.</p></div>
@@ -524,36 +739,62 @@
 
 
     <section id="is-not">
-      <div class="labs-isnot">
-        <div class="panel" style="padding:16px"><h3 style="margin:0;color:var(--silver)">What it is</h3><ul>
-          <li>A journal that records and measures your own trades.</li><li>Software you run on your own PCs and accounts.</li><li>Two-step sign-in, recovery codes, export to CSV at any time.</li></ul></div>
-        <div class="panel" style="padding:16px"><h3 style="margin:0;color:var(--silver)">What it is not</h3><ul>
-          <li>No signals, no advice, no copy trading.</li><li>No performance promises: backtests and Sim results are hypothetical.</li><li>Not affiliated with NinjaTrader, your broker or any prop firm.</li></ul></div>
+      <div class="labs-isnot isx">
+        <div class="isx-card isx-yes">
+          <div class="isx-h"><span class="isx-ico" aria-hidden="true">&#10003;</span><h3>What it is</h3></div>
+          <ul>
+            <li>A journal that records and measures your own trades.</li>
+            <li>Software you run on your own PCs and accounts.</li>
+            <li>Two-step sign-in, recovery codes, export to CSV at any time.</li>
+          </ul>
+        </div>
+        <div class="isx-card isx-no">
+          <div class="isx-h"><span class="isx-ico" aria-hidden="true">&#10005;</span><h3>What it is not</h3></div>
+          <ul>
+            <li>No signals, no advice, no copy trading.</li>
+            <li>No performance promises: backtests and Sim results are hypothetical.</li>
+            <li>Not affiliated with NinjaTrader, your broker or any prop firm.</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <section id="steps">
       <div class="sec-head"><div><h2>How it works in 4 steps</h2><p>From sign-up to your first recorded trade. You need NinjaTrader 8 and your own data connection.</p></div></div>
-      <div class="labs-price">
-        <div class="panel"><span class="labs-num">STEP 1</span><h3>Sign up</h3><p>Create your account and set up two-step sign-in (recommended). Paid plans start with 7 days free once the private beta ends.</p></div>
-        <div class="panel"><span class="labs-num">STEP 2</span><h3>Install</h3><p>Download the package from your account and add it to NinjaTrader 8 on your trading PC, then restart NinjaTrader once. It runs on your own PC, next to your own platform.</p></div>
-        <div class="panel"><span class="labs-num">STEP 3</span><h3>Pair</h3><p>Connect that PC to your account once. After that it keeps your journal up to date while NinjaTrader is open.</p></div>
-        <div class="panel"><span class="labs-num">STEP 4</span><h3>Trade as you do now</h3><p>Use your own accounts and rules. Each closed trade lands in your journal, measured in R when it had a stop, and Payout Guard warns you as you approach the limits you set.</p></div>
-      </div>
+      <ol class="stx">
+        <li class="stx-step" style="--d:0ms"><span class="stx-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/><path d="M4 21c.8-4 4-6 8-6s7.2 2 8 6"/></svg><b>1</b></span><div class="stx-body"><span class="labs-num">STEP 1</span><h3>Sign up</h3><p>Create your account and set up two-step sign-in (recommended). Paid plans start with 7 days free once the private beta ends.</p></div></li>
+        <li class="stx-step" style="--d:120ms"><span class="stx-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><b>2</b></span><div class="stx-body"><span class="labs-num">STEP 2</span><h3>Install</h3><p>Download the package from your account and add it to NinjaTrader 8 on your trading PC, then restart NinjaTrader once. It runs on your own PC, next to your own platform.</p></div></li>
+        <li class="stx-step" style="--d:240ms"><span class="stx-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M9 10l2 2 4-4"/></svg><b>3</b></span><div class="stx-body"><span class="labs-num">STEP 3</span><h3>Pair</h3><p>Connect that PC to your account once. After that it keeps your journal up to date while NinjaTrader is open.</p></div></li>
+        <li class="stx-step" style="--d:360ms"><span class="stx-num"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-6 4 4 8-9"/><path d="M15 6h5v5"/></svg><b>4</b></span><div class="stx-body"><span class="labs-num">STEP 4</span><h3>Trade as you do now</h3><p>Use your own accounts and rules. Each closed trade lands in your journal, measured in R when it had a stop, and Payout Guard warns you as you approach the limits you set.</p></div></li>
+      </ol>
       <p class="labs-fine">Software only. It gives no signals and no investment advice.</p>
     </section>
 
     <section id="pricing">
       <div class="sec-head"><div><h2>Pricing</h2><p>Opening after the private beta. Prices in USD; sales tax is added at checkout where it applies. Secure checkout by Stripe.</p></div></div>
-      <div class="labs-price">
-        <div class="panel"><span class="labs-badge">MONTHLY</span><div class="amt">$49.99 <small>/ month</small></div><p>7 days free, then monthly. Cancel any time; access runs to the end of the month you paid for.</p></div>
-        <div class="panel"><span class="labs-badge">YEARLY · 2 MONTHS FREE</span><div class="amt">$499.90 <small>/ year</small></div><p>Works out to $41.66 a month. Full refund on request within 14 days of the yearly charge.</p></div>
+      <div class="prx">
+        <div class="prx-card">
+          <span class="labs-badge">MONTHLY</span>
+          <div class="amt">$49.99 <small>/ month</small></div>
+          <p>7 days free, then monthly. Cancel any time; access runs to the end of the month you paid for.</p>
+          <ul class="prx-f"><li>Trade journal</li><li>Setup Review</li><li>Payout Guard</li><li>Fees &amp; Payouts</li><li>PC sync and downloads</li></ul>
+          <a class="prx-cta prx-ghost" href="#beta">Start with the free beta &rarr;</a>
+        </div>
+        <div class="prx-card prx-best">
+          <span class="prx-ribbon">Best value</span>
+          <span class="labs-badge">YEARLY &middot; 2 MONTHS FREE</span>
+          <div class="amt">$499.90 <small>/ year</small></div>
+          <p>Works out to $41.66 a month. Full refund on request within 14 days of the yearly charge.</p>
+          <ul class="prx-f"><li>Trade journal</li><li>Setup Review</li><li>Payout Guard</li><li>Fees &amp; Payouts</li><li>PC sync and downloads</li></ul>
+          <a class="prx-cta" href="#beta">Start with the free beta &rarr;</a>
+        </div>
       </div>
       <p class="labs-fine">The subscription covers the trade journal, Setup Review, Fees &amp; Payouts and Payout Guard, with PC sync and downloads. After cancelling, your journal stays readable and exportable.</p>
     </section>
 
     <section id="faq">
-      <div class="sec-head"><div><h2>Questions</h2></div></div>
+      <div class="sec-head"><div><h2>Questions</h2><p>Tap a question to open it, or type to find one.</p></div></div>
+      <div class="fqx-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="fqx-q" placeholder="Search questions, e.g. phone, broker, export" aria-label="Search questions" autocomplete="off"><span id="fqx-n" aria-live="polite"></span></div>
       <details class="labs-faq"><summary>Does it grade my trades or tell me which setups to take?</summary><p>No. It gives no grade or score out of 10 and never tells you what to trade. Setup Review shows how each setup you tag compares with random entries taken at the same moments, from your own past trades. It is a check on your own history, not a recommendation.</p></details>
       <details class="labs-faq"><summary>Does it teach a trading method?</summary><p>No. It works with whatever you already trade and does not teach or sell a strategy. Our research notes are public, including the ideas that failed.</p></details>
       <details class="labs-faq"><summary>Do I have to type my trades in?</summary><p>No. Each closed trade from NinjaTrader 8 on your paired PCs reaches the journal by itself.</p></details>
@@ -562,6 +803,8 @@
       <details class="labs-faq"><summary>Which brokers and prop firms?</summary><p>Any account NinjaTrader 8 connects to. The journal records your closed trades; it does not place orders. <a href="brokers.html">Check your broker or prop firm</a>.</p></details>
       <details class="labs-faq"><summary>What if I lose my phone (two-step sign-in)?</summary><p>Each of your 10 recovery codes signs you in once. Then set two-step sign-in up again on the new phone.</p></details>
       <details class="labs-faq"><summary>Can I take my data with me?</summary><p>Yes: export every trade as a CSV file at any time, including after cancelling.</p></details>
+      <p class="fqx-none" id="fqx-none" hidden>No question matches that. Ask us below.</p>
+      <div class="fqx-ask"><div><b>Still have a question?</b><span>A person reads every e-mail and replies within 5 working days.</span></div><a href="mailto:support@mgequant.com">E-mail support</a></div>
       <div class="labs-legal"><a href="brokers.html">Supported brokers</a><a href="terms.html">Terms of Service</a><a href="refund-policy.html">Refund Policy</a><a href="privacy.html">Privacy Policy</a><a href="risk-disclaimer.html">Risk Disclaimer</a></div>
     </section>
 
@@ -605,10 +848,61 @@
   });
 })();
 </script>
-<script src="/assets/js/labs-cards.js?v=11" defer></script>
+<script src="/assets/js/labs-cards.js?v=12" defer></script>
 <script src="/assets/js/faq-bot.js?v=5" defer></script>
 <script src="/assets/js/option-a.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
 <script src="/assets/js/beta-card.js?v=3" defer></script>
+<div class="lbx-sticky" id="lbx-sticky" role="region" aria-label="Beta sign-up" hidden>
+  <span><b>Testers wanted.</b> 30 days free, no card.</span>
+  <a href="#beta">Apply</a>
+  <button type="button" aria-label="Hide this bar">&times;</button>
+</div>
+<script>
+(function () {
+  var bar = document.getElementById('lbx-sticky'), hero = document.querySelector('.lbx-hero'), beta = document.getElementById('beta');
+  if (!bar || !hero || !beta || !('IntersectionObserver' in window)) return;
+  var closed = false; try { closed = sessionStorage.getItem('lbx-bar') === '0'; } catch (e) {}
+  if (closed) return;
+  bar.hidden = false;
+  var heroOut = false, betaIn = false;
+  function upd() { bar.classList.toggle('on', heroOut && !betaIn && !closed); }
+  new IntersectionObserver(function (e) { heroOut = !e[0].isIntersecting; upd(); }).observe(hero);
+  new IntersectionObserver(function (e) { betaIn = e[0].isIntersecting; upd(); }, { rootMargin: '0px 0px -30% 0px' }).observe(beta);
+  bar.querySelector('button').addEventListener('click', function () { closed = true; upd(); try { sessionStorage.setItem('lbx-bar', '0'); } catch (e) {} });
+})();
+</script>
+<script>
+(function () {
+  var el = document.querySelector('.stx'); if (!el) return;
+  if (!('IntersectionObserver' in window) || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) { el.classList.add('in'); return; }
+  new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { el.classList.add('in'); o.disconnect(); } }, { threshold: 0.25 }).observe(el);
+})();
+</script>
+<script>
+(function () {
+  var all = document.querySelectorAll('#faq .labs-faq');
+  if (!all.length) return;
+  all.forEach(function (d) {
+    var p = d.querySelector('p'); if (!p) return;
+    var m = p.firstChild && p.firstChild.nodeType === 3 && p.firstChild.nodeValue.match(/^\s*(Not yet|No|Yes)([.:])\s*/);
+    if (m) {
+      p.firstChild.nodeValue = p.firstChild.nodeValue.slice(m[0].length);
+      var pill = document.createElement('span');
+      pill.className = 'fq-pill ' + (m[1] === 'Yes' ? 'fq-yes' : m[1] === 'No' ? 'fq-no' : 'fq-ny');
+      pill.textContent = m[1]; p.insertBefore(pill, p.firstChild);
+    }
+    d.addEventListener('toggle', function () { if (d.open) all.forEach(function (o) { if (o !== d) o.open = false; }); });
+  });
+  var q = document.getElementById('fqx-q'), n = document.getElementById('fqx-n'), none = document.getElementById('fqx-none');
+  if (!q) return;
+  q.addEventListener('input', function () {
+    var t = q.value.trim().toLowerCase(), shown = 0;
+    all.forEach(function (d) { var ok = !t || d.textContent.toLowerCase().indexOf(t) > -1; d.hidden = !ok; if (ok) shown++; });
+    n.textContent = t ? shown + ' of ' + all.length : '';
+    none.hidden = shown > 0;
+  });
+})();
+</script>
 </body>
 </html>

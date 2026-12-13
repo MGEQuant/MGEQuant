@@ -480,6 +480,12 @@
   .site-foot .tm-notice { margin: 16px 0 0; font-size: 12px; line-height: 1.45; opacity: .7; }
   @media (max-width: 760px) { .site-foot .fgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 16px; } }
 </style>
+<link rel="stylesheet" href="/assets/css/research-v2.css?v=1">
+<link rel="stylesheet" href="/assets/css/chrome.css?v=1">
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=5">
+<link rel="stylesheet" href="/assets/css/light-v2.css?v=2">
+<script src="/assets/js/light-v2.js?v=2" defer></script>
+<script src="/assets/js/header-v2.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -506,9 +512,16 @@
     <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="./">Home</a></li><li aria-current="page">Research</li></ol></nav>
   </div>
   <main id="main" class="container">
-    <header class="page-head">
+    <header class="page-head rx-head">
+      <span class="rx-badge"><i></i> Research journal · <span id="rxs-badge">all entries</span></span>
       <h1>Research log</h1>
       <p>Every entry from the development logs in one list, including the ones that failed. Filter by area, tool, year, or words that appear in the entry. The word chips only match text; they are not verdicts. Each entry opens its full write-up.</p>
+      <ul class="rx-stats" aria-label="Research totals">
+        <li style="--c:#3b8bff"><b id="rxs-all">–</b><span>entries logged</span></li>
+        <li style="--c:#ef4444"><b id="rxs-failed">–</b><span>marked failed</span></li>
+        <li style="--c:#f5a524"><b id="rxs-noedge">–</b><span>found no edge</span></li>
+        <li style="--c:#9aa6b6"><b id="rxs-closed">–</b><span>closed for good</span></li>
+      </ul>
     </header>
     <div id="rx-root" class="rx-root">
       <div class="rx-bar">
@@ -606,6 +619,7 @@
 <script src="/assets/js/faq-bot.js?v=5" defer></script>
 <script src="/assets/js/option-a.js" defer></script>
 <script src="/assets/js/search.js" defer></script>
+<script src="/assets/js/research-v2.js" defer></script>
 <script src="/assets/js/beta-card.js?v=3" defer></script>
 </body>
 </html>
