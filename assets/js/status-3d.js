@@ -12,11 +12,13 @@
   if (!D.length) return;
   var STAGES = ['Idea', 'Hypothesis', 'Prototype', 'Backtest', 'Forward test', 'Break / refine', 'Document'];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* phones/tablets: no dragging, so a finger on the chart scrolls the page and the chart keeps moving by itself; a tap still picks a tower */
+  var touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
 
   var wrap = document.createElement('div'); wrap.className = 's3d';
   var cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true');
   var tip = document.createElement('div'); tip.className = 's3d-tip'; tip.setAttribute('aria-live', 'polite');
-  tip.textContent = 'Drag to turn it. Tap a tower to see how far that idea has got.';
+  tip.textContent = touch ? 'Tap a tower to see how far that idea has got.' : 'Drag to turn it. Tap a tower to see how far that idea has got.';
   wrap.appendChild(cv); wrap.appendChild(tip); list.parentNode.insertBefore(wrap, list);
 
   var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, yaw = 0.62, pitch = 0.5, sel = -1, drag = null, idle = true, t0 = 0, grow = reduce ? 1 : 0;
@@ -60,8 +62,9 @@
   }
   function pick(i) { sel = i; var d = D[i]; tip.textContent = d.name + ': stage ' + d.stage + ' of 7, ' + STAGES[d.stage - 1] + (d.lbl ? ' (' + d.lbl.replace(/^\d+\s*/, '') + ')' : '') + '.';
     D.forEach(function (x, j) { x.li.classList.toggle('s3d-on', j === i); }); draw(performance.now()); }
-  cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, moved: false }; idle = false; cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true;
+  if (touch) cv.style.touchAction = 'auto';
+  cv.addEventListener('pointerdown', function (e) { drag = { x: e.clientX, y: e.clientY, yaw: yaw, pitch: pitch, moved: false }; if (touch) return; idle = false; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', function (e) { if (!drag) return; var dx = e.clientX - drag.x, dy = e.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; if (touch) return;
     yaw = Math.max(-1.2, Math.min(1.2, drag.yaw + dx * 0.006)); pitch = Math.max(0.05, Math.min(1.1, drag.pitch + dy * 0.005)); if (reduce) draw(); });
   cv.addEventListener('pointerup', function (e) {
     if (drag && !drag.moved) { var r = cv.getBoundingClientRect(), x = e.clientX - r.left, best = -1, bd = 40;
