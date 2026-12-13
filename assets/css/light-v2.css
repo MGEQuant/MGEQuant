@@ -14,3 +14,13 @@
   :root:not([data-theme="dark"]) .site-foot .tm-notice, :root:not([data-theme="dark"]) .site-foot .fcol a { color: #5c6575 !important; }
   :root:not([data-theme="dark"]) .site-foot .fh, :root:not([data-theme="dark"]) .site-foot .brand span { color: #161b26 !important; }
 }
+
+/* help panel: a Back button at the top of a view sits above the card */
+.mge-chat-panel .mge-chat-back:first-child { margin: 0 0 10px !important; }
+/* help panel in light mode: the person-card title and the Back buttons were set light for the dark look */
+:root[data-theme="light"] .mge-chat-mail > b, :root[data-theme="light"] .mge-chat-panel .mge-chat-answer b { color: #161b26 !important; }
+:root[data-theme="light"] .mge-chat-panel .mge-chat-back { color: #1450b8 !important; background: #eef4fd !important; border-color: #c9d8ee !important; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .mge-chat-mail > b, :root:not([data-theme="dark"]) .mge-chat-panel .mge-chat-answer b { color: #161b26 !important; }
+  :root:not([data-theme="dark"]) .mge-chat-panel .mge-chat-back { color: #1450b8 !important; background: #eef4fd !important; border-color: #c9d8ee !important; }
+}

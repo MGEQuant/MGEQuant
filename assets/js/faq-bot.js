@@ -165,6 +165,7 @@
 
     function showAnswer(item) {
       body.innerHTML = "";
+      body.appendChild(backBtn("Back to questions", showMenu));
       var ans = el("div", "mge-chat-answer");
       ans.innerHTML = "<b>" + item.q + "</b><p>" + item.a + "</p>";
       body.appendChild(ans);
@@ -191,6 +192,7 @@
       panel.classList.remove("is-home");
       var start = "Hi MGEQuant,\n\nMy question:\n\n";
       body.innerHTML = "";
+      body.appendChild(backBtn("Back", showHome)); /* at the top too: the card is taller than a phone panel */
       var box = el("div", "mge-chat-answer mge-chat-mail");
       box.innerHTML = "<b>Talk to a person</b>" +
         "<p>Write to us by e-mail from any mailbox you use. A person reads every message and replies by e-mail.</p>" +
