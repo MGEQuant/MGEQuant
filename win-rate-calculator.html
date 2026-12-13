@@ -259,7 +259,7 @@ function calculate() {
 (function(){ const KEY='mgequant-theme'; const btn = document.querySelector('[data-theme-toggle]'); const root = document.documentElement; let theme; try { theme = localStorage.getItem(KEY); } catch(e) {} theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); root.setAttribute('data-theme', theme); btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); try { localStorage.setItem(KEY, theme); } catch(e) {} calculate(); }); })();
 calculate();
 </script>
-<script src="/assets/js/faq-bot.js?v=5" defer></script>
+<script src="/assets/js/faq-bot.js?v=6" defer></script>
 <script src="/assets/js/search.js" defer></script>
 <script src="/assets/js/beta-card.js?v=3" defer></script>
 </body>
