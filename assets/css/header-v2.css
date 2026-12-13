@@ -1,0 +1,40 @@
+/* Shared header: the homepage's strip and menu (glass bars, pill controls), for every page. Taken from modern.css. */
+:root { --m-acc: #3b8bff; --m-silver: #c3ccd8; }
+:root:not([data-theme="light"]) { --u-glass: rgba(9, 13, 22, .72); --u-edge: rgba(59, 139, 255, .28); }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --m-acc: #1668dc; --u-glass: rgba(255, 255, 255, .86); --u-edge: rgba(22, 104, 220, .3); } }
+:root[data-theme="light"] { --m-acc: #1668dc; --u-glass: rgba(255, 255, 255, .86); --u-edge: rgba(22, 104, 220, .3); }
+
+.labs-strip { border-radius: 18px !important; background: var(--u-glass, var(--bg-panel)) !important; border: 1px solid var(--u-edge, var(--border)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(59, 139, 255, .08), 0 10px 26px -14px rgba(59, 139, 255, .45) !important; }
+.site-nav { position: sticky; z-index: 20; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-radius: 18px !important; margin-top: 10px; padding: 10px 16px !important; top: 8px;
+  background: var(--u-glass, var(--bg-panel)) !important; border: 1px solid var(--u-edge, var(--border)) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 0 0 1px rgba(59, 139, 255, .08), 0 10px 26px -14px rgba(59, 139, 255, .45) !important; }
+.site-nav .links a { font-size: .92rem; color: var(--silver-dim); padding: 8px 10px !important; border-radius: 999px; border-bottom: 0 !important; transition: background .15s ease, color .15s ease; }
+.site-nav .links a:hover, .site-nav .links a:focus-visible { background: color-mix(in oklab, var(--m-acc) 12%, transparent); color: var(--text) !important; }
+.nav-search, .theme-toggle, .labs-strip a.labs-strip-notes {
+  border: 1px solid var(--u-edge, var(--border)) !important; border-radius: 999px !important;
+  background: color-mix(in oklab, var(--m-acc) 6%, transparent) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 4px 12px -6px rgba(59, 139, 255, .35) !important;
+  transition: translate .15s ease, border-color .15s ease, background .15s ease !important; }
+.labs-strip a.labs-strip-notes { padding: 6px 14px; min-height: 0; }
+.nav-search:hover, .theme-toggle:hover, .labs-strip a.labs-strip-notes:hover {
+  translate: 0 -1px; border-color: var(--m-acc) !important; background: color-mix(in oklab, var(--m-acc) 14%, transparent) !important; color: var(--text) !important; }
+.theme-toggle { color: var(--m-acc) !important; }
+.site-nav .brand { perspective: 500px; }
+.site-nav .brand img { border-radius: 50%; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3, 1.3, .5, 1);
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--m-silver) 70%, transparent), 0 6px 16px -6px rgba(59, 139, 255, .55) !important; }
+.site-nav .brand:hover img, .site-nav .brand:focus-visible img { transform: rotateY(360deg); }
+@media (max-width: 640px) { .site-nav { position: static; } }
+@media (hover: none) { .nav-search:hover, .theme-toggle:hover, .labs-strip a.labs-strip-notes:hover { translate: none; } }
+@media (prefers-reduced-motion: reduce) { .site-nav .brand img { transition: none; } }
+/* the page you are on */
+.site-nav .links a.is-here { color: #fff !important; background: linear-gradient(180deg, #4d9bff, #1668dc) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.3), 0 4px 12px -4px rgba(59,139,255,.6); }
+
+
+/* v4: only the MGE Labs strip is a box; the menu is an open row with a thin line under it */
+.site-nav, .labs-strip + .site-nav { margin-top: 6px !important; padding: 10px 2px !important; border-radius: 0 !important;
+  border: 0 !important; border-bottom: 1px solid var(--border) !important; box-shadow: none !important;
+  background: color-mix(in oklab, var(--bg) 82%, transparent) !important; }
+.labs-strip a.labs-strip-notes { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.labs-strip a.labs-strip-notes:hover { background: color-mix(in oklab, var(--m-acc) 10%, transparent) !important; }

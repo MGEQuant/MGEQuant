@@ -97,3 +97,23 @@
 .lx-flow .lx-stage { position: static; height: calc(var(--h, 86px) + 24px); display: grid; place-items: center; }
 .lx-reduce.lx-flow .lx-stage { height: auto; }
 .lx-reduce .lx-card { height: auto; max-width: 100%; }
+
+/* v2: scroll steps, explored counter, motion on every tap */
+section.lx.lx-scrolly .lx-track { height: calc(var(--n, 7) * 60vh + 100vh) !important; }
+section.lx.lx-scrolly .lx-stage { position: sticky !important; top: 12px; height: calc(100vh - 24px) !important; display: grid; place-items: center; }
+.lx-skip { display: block; width: fit-content; margin: 10px auto 0; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-dim); text-decoration: none; border: 1px solid var(--border); }
+.lx-skip:hover { color: var(--silver); border-color: #3b8bff; }
+.lx-seen { margin-top: 10px; font-size: 12.5px; color: var(--text-dim); }
+.lx-seen b { color: var(--silver); }
+.lx-seen a { color: #8cc6ff; font-weight: 700; text-decoration: none; }
+.lx-rail button.done::after { content: " \2713"; color: #4ade80; font-weight: 800; }
+.lx-rail button { transition: background .15s ease, transform .12s ease, color .15s ease; }
+.lx-rail button.on { background: linear-gradient(180deg,#4d9bff,#1668dc) !important; color: #fff !important; box-shadow: 0 3px 0 #0d4aa8; }
+.lx-card button:active, .lx-card .lx-row:active, .lx-card .lx-apply:active { transform: scale(.96); }
+.lx-prog i { background: linear-gradient(90deg,#4d9bff,#1668dc) !important; box-shadow: 0 0 10px rgba(59,139,255,.7); transition: width .35s ease; }
+.lx-pane.lx-anim { animation: lxin .35s ease; }
+@keyframes lxin { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+.lx-apply { display: inline-block; margin-top: 14px; padding: 10px 16px; border: 0 !important; border-radius: 10px; color: #fff !important; font-weight: 700; text-decoration: none; background: linear-gradient(180deg,#4d9bff,#1668dc) !important; box-shadow: 0 3px 0 #0d4aa8, 0 10px 22px -10px rgba(59,139,255,.9); }
+.lx-next { transition: transform .12s ease, border-color .15s ease; }
+.lx-next:hover { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .lx-pane.lx-anim { animation: none; } .lx-prog i { transition: none; } }
