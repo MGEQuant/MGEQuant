@@ -97,17 +97,21 @@
     draw();
   }
 
-  /* ---- centred pop-up card on every page (shown once, after some scrolling) ---- */
+  /* ---- centred pop-up card (shown once, after some scrolling); never on the legal pages or the calculators ---- */
   var force = /[?&]betacard=1/.test(location.search);
+  var page = location.pathname.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
+  var QUIET = ['privacy', 'terms', 'refund-policy', 'risk-disclaimer',
+    'mgequant-propfirm-calculator', 'real-earnings-calculator', 'win-rate-calculator', 'apex-250k'];
+  if (QUIET.indexOf(page) !== -1 && !force) return;
   if (closed() && !force) return;
   var onLabs = /labs(\.html)?$/.test(location.pathname.replace(/\/$/, ''));
   var card = document.createElement('div');
   card.className = 'mbc'; card.setAttribute('role', 'dialog'); card.setAttribute('aria-modal', 'true'); card.setAttribute('aria-label', 'MGE Labs beta program');
   card.innerHTML = '<button type="button" class="mbc-x" aria-label="Close">&times;</button>' +
     '<div class="mbc-top"><b>MGE LABS</b><span>BETA PROGRAM</span></div>' +
-    '<h3>A better way to understand your trading workflow.</h3>' +
-    '<p>We\'re inviting NinjaTrader 8 and prop firm traders to help us develop MGE Labs. 30 days free, no card.</p>' +
-    '<a class="mbc-cta" href="' + (onLabs ? '#beta' : '/labs.html#beta') + '">Explore Beta Access &rarr;</a>' +
+    '<h3>Trading several accounts on NinjaTrader 8?</h3>' +
+    '<p>See every account, on every PC, in one journal, and how much room each one has left before its limit. Join the beta: 30 days free, no card.</p>' +
+    '<a class="mbc-cta" href="' + (onLabs ? '#beta' : '/labs.html#beta') + '">See the beta &rarr;</a>' +
     '<button type="button" class="mbc-later">Not now</button>' +
     '<p class="mbc-fine">Software only. No signals, no investment advice.</p>';
   var bg = document.createElement('div'); bg.className = 'mbc-bg';
