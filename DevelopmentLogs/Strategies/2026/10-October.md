@@ -2,6 +2,7 @@
 layout: default
 date: "2026-10-04"
 title: "Strategies — October 2026"
+description: "October 2026 strategy log: a 90-minute bias with a one-minute trigger, tested with the rules written down first. The bias carried no information."
 ---
 
 Strategies and rule sets, whether coded or read by hand. A rule appearing here does not mean it works. Each entry says how far it has been tested.

@@ -6,7 +6,7 @@
 <script>(function(){try{var t=localStorage.getItem('mgequant-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if page.title %}{{ page.title }} | MGEQuant{% else %}MGEQuant{% endif %}</title>
+<title>{% if page.seo_title %}{{ page.seo_title }} | MGEQuant{% elsif page.title %}{{ page.title }} | MGEQuant{% else %}MGEQuant{% endif %}</title>
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}Building smarter trading solutions in public. Data. Structure. Execution.{% endif %}">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">

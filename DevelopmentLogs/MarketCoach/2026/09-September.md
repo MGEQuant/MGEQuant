@@ -2,6 +2,7 @@
 layout: default
 date: "2026-09-12"
 title: "MarketCoach — September 2026"
+description: "September 2026 MarketCoach log: a walk-forward pass that rested on contract roll gaps, a session-anchor correction, and a breakout idea that showed no edge."
 ---
 
 # September 2026 — Development Log

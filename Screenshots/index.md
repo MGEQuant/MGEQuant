@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Screenshots"
+description: "MGEQuant indicators on real NQ charts in NinjaTrader 8. Open any capture full size, then flip through the whole set."
+seo_title: "Screenshots of MGEQuant indicators on NQ charts"
 ---
 
 <div class="sx-head">

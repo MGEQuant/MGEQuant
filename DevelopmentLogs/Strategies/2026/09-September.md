@@ -2,6 +2,7 @@
 layout: default
 date: "2026-09-26"
 title: "Strategies — September 2026"
+description: "September 2026 strategy log: Deviation Reversal closed, bar-type sequences failed, 13,608 generated rules tested, and two first backtests. Most did not pass."
 ---
 
 Strategies and rule sets, whether coded or read by hand. A rule appearing here does not mean it works. Each entry says how far it has been tested.

@@ -2,6 +2,7 @@
 layout: default
 date: "2026-09-28"
 title: "Indicators — September 2026"
+description: "September 2026 indicator log: PlayCall, Bar Structure, FlowEdge, Liquidity Heatmap and News Wire. What each one draws on a NinjaTrader chart and what we checked."
 ---
 
 Indicators read the market and draw on the chart. None of them place orders.

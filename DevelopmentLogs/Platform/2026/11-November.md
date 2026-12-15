@@ -2,6 +2,7 @@
 layout: default
 date: "2026-11-28"
 title: "Platform — November 2026"
+description: "November 2026 platform log: clearer website notices, a person behind the help bubble, a way back in after a lost phone, the journal calendar and a tester call."
 ---
 
 ## November 28 — Website: clearer notices, a tidier footer, a calmer page

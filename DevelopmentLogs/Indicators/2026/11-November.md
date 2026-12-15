@@ -2,6 +2,7 @@
 layout: default
 date: "2026-11-02"
 title: "Indicators — November 2026"
+description: "November 2026 indicator log: how the clock change moved the TSI Divergence New York window without any warning, and what we changed."
 ---
 
 Indicators read the market and draw on the chart. None of them place orders.

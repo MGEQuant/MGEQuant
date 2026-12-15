@@ -2,6 +2,7 @@
 layout: default
 date: "2026-08-10"
 title: "MarketCoach — August 2026"
+description: "August 2026 MarketCoach diary: day-by-day notes from the first live sessions of the MGEQuant system in Asia, London and New York."
 ---
 
 # August 1, 2026 – Asia Session (3:12 PM PT)

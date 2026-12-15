@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Mission and Vision"
+description: "Why MGEQuant exists: research built to be argued with, not believed, and what we want a trader to see when they use what we build."
+seo_title: "Mission and Vision: why MGEQuant exists"
 ---
 
 <div class="mvx-head">

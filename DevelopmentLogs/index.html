@@ -1,6 +1,8 @@
 ---
 layout: default
 title: "Development Logs"
+description: "Every MGEQuant build log in one place: indicators, strategies and the platform, with what we tested, what failed and what we changed."
+seo_title: "Development logs: what we built, tested and fixed"
 ---
 
 {% assign dl_count = site.pages | where_exp: "p", "p.url contains '/DevelopmentLogs/'" | size | minus: 1 %}

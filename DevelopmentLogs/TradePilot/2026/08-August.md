@@ -2,6 +2,7 @@
 layout: default
 date: "2026-08-10"
 title: "TradePilot — August 2026"
+description: "August 2026 TradePilot diary: day-by-day notes from the first live sessions of TradePilot V5 inside the MGEQuant system, across Asia, London and New York."
 ---
 
 ## August 1, 2026 – Asia Session (3:12 PM PT)

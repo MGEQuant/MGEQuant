@@ -2,6 +2,7 @@
 layout: default
 date: "2026-10-24"
 title: "Indicators — October 2026"
+description: "October 2026 indicator log: the IB 25/75 check we failed first and then fixed, and a FlowEdge truth check that found a backwards estimate."
 ---
 
 Indicators read the market and draw on the chart. None of them place orders.

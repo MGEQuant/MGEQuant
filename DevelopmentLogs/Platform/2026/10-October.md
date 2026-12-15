@@ -2,6 +2,7 @@
 layout: default
 date: "2026-10-23"
 title: "Platform — October 2026"
+description: "October 2026 platform log: MGE Labs, a trade journal for NinjaTrader 8 in private beta, plus Payout Guard, Fees & Payouts and guards for habits after a loss."
 ---
 
 <a id="october-1315--mge-labs-a-trade-journal-for-ninjatrader-8-in-private-beta"></a>

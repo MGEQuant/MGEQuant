@@ -2,6 +2,7 @@
 layout: default
 date: "2026-09-26"
 title: "Platform — September 2026"
+description: "September 2026 platform log: NinjaTrader compiling again after a month on a stale build, and clean chart titles that keep settings out of screenshots."
 ---
 
 <a id="september-12--ninjatrader-recovered-compiling-again-after-a-month-on-a-stale-assembly"></a>
