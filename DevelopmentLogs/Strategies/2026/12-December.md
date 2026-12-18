@@ -1,11 +1,23 @@
 ---
 layout: default
-date: "2026-12-15"
+date: "2026-12-17"
 title: "Strategies — December 2026"
-description: "December 2026 strategy log: three entry rules tested with the rules written down first (a swept level with a confirmed turn, an absorption flip, a level poke fade). None passed."
+description: "December 2026 strategy log: four ideas tested with the rules written down first (option positioning levels, a swept level with a confirmed turn, an absorption flip, a level poke fade). None passed as an entry rule."
 ---
 
 Strategies and rule sets, whether coded or read by hand. A rule appearing here does not mean it works. Each entry says how far it has been tested.
+
+## December 17 — Option positioning levels: no better than made-up levels
+
+The idea: many traders now watch levels worked out from options positioning. From yesterday's option open interest you can estimate where the dealers' hedging is supposed to change: a "flip" level, and the strikes with the largest positioning above and below price. The claims are that price stalls or turns at those levels, that the overall reading tells calm days from wild ones, and that the hedging pushes price in the last hour.
+
+We wrote three tests and the bar each had to clear before pulling any data, on ES and NQ, using only figures that were public before the next morning's open. Each one had a control: the levels against made-up levels of the same roundness and against random directions, the day readings against the same labels shuffled.
+
+The levels failed on both markets. Fading the first touch of a level lost a little on average after costs and did no better than the made-up levels. The last-hour push failed too, and for a reason we should have caught before the test: under the assumption we wrote down, the reading pointed the same way on every single day, so it could not tell one day from another. We recorded that flaw rather than trying a new assumption on the same data.
+
+One reading held: days that began with a negative overall reading were wider than usual, on both markets and in every year. But a plain label, "yesterday was wilder than its own average", gives almost the same answer, and that is free on any chart. So the claim was not rejected, but nothing shows that the option data adds to it.
+
+What this does not say: we used end-of-day positions, not live updates during the day, and one common reading (vanna) cannot be tested fairly that way, so it was not tested. A trader who uses these levels as one piece of context is not tested here. The level rule and the last-hour rule are closed as entry rules. We still draw the levels on our own charts, marked untested, and log them on new days going forward, to see whether fresh data agrees with the backtest. Nothing is traded from them. It is the fourth level-based entry rule we have tested and closed.
 
 ## December 15 — Swept level, confirmed turn: the signal did no better than a random direction
 
