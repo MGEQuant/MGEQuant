@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'self'; manifest-src 'self'">
+  <script>(function(){try{var t=localStorage.getItem('mgequant-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Enter each account's balance, the level where it fails, its daily loss limit and the size you trade. See which account reaches a limit first, and after how many losing trades. Free, runs in your browser.">
+  <link rel="canonical" href="https://mgequant.com/account-room-calculator.html">
+  <meta name="theme-color" content="#06070a">
+  <title>MGEQuant Which account breaks first calculator</title>
+  <style>
+    :root, [data-theme="light"] {
+      color-scheme: light;
+      --bg:#f2f4f8; --surface:#ffffff; --surface-2:#f6f8fb; --inset:#eef1f6; --border:#d5dae3; --divider:#e3e7ee;
+      --text:#171a21; --muted:#596070; --faint:#8b919e;
+      --blue:#1668dc; --blue-hi:#1155c4; --blue-soft:#e3edfd;
+      --good:#1d8a43; --good-soft:#e2f4e8; --warn:#b45309; --warn-soft:#fdf0e1; --bad:#c2255c; --bad-soft:#fbe4ec;
+      --axis:#7c8392; --glow: rgba(59,139,255,0.16); --shadow:0 6px 18px rgba(20,30,50,.08);
+      --font:'Satoshi', Inter, 'Segoe UI', sans-serif;
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#06070a; --surface:#0d0f14; --surface-2:#11141b; --inset:#0a0c11; --border:#1e222b; --divider:#1a1e27;
+      --text:#d3d7df; --muted:#8a90a0; --faint:#5d6371;
+      --blue:#3b8bff; --blue-hi:#6fa8ff; --blue-soft:rgba(59,139,255,.14);
+      --good:#4cc06a; --good-soft:rgba(76,192,106,.13); --warn:#e0a43a; --warn-soft:rgba(224,164,58,.13); --bad:#e2609f; --bad-soft:rgba(226,96,159,.13);
+      --axis:#6f7686; --glow: rgba(59,139,255,0.18); --shadow:0 10px 26px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100dvh;font-family:var(--font);font-size:15px;line-height:1.55;background:var(--bg);color:var(--text)}
+    body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(620px 320px at 50% -80px, var(--glow), transparent 70%)}
+    a{color:var(--blue)}
+    .wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:24px 24px 40px}
+    .top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:22px}
+    .home{display:inline-flex;gap:6px;font-size:14px;text-decoration:none;margin-bottom:10px}
+    .chip-brand{display:inline-flex;align-items:center;gap:8px;margin-left:8px;padding:3px 10px;border:1px solid var(--border);border-radius:999px;background:var(--surface);font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+    .chip-brand i{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+    h1{font-size:clamp(24px,2.6vw,32px);line-height:1.15;font-weight:900;letter-spacing:-.01em}
+    h1 span{color:var(--blue)}
+    .lead{color:var(--muted);margin-top:6px;max-width:74ch}
+    .theme-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer;font:inherit}
+    .theme-btn:hover{border-color:var(--blue)}
+    .main{display:flex;flex-direction:column;gap:14px}
+    .verdict{display:flex;align-items:center;gap:16px;border-radius:16px;padding:18px 20px;border:1px solid var(--border);background:var(--surface)}
+    .verdict .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:900;flex:none;background:var(--blue-soft);color:var(--blue-hi)}
+    .verdict h2{font-size:20px;line-height:1.25}
+    .verdict p{color:var(--muted);margin-top:2px}
+    .verdict.ready{background:linear-gradient(120deg,var(--good-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--good) 45%,var(--border))}
+    .verdict.ready .ic{background:var(--good-soft);color:var(--good)}
+    .verdict.breach{background:linear-gradient(120deg,var(--bad-soft),var(--surface) 65%);border-color:color-mix(in oklab,var(--bad) 45%,var(--border))}
+    .verdict.breach .ic{background:var(--bad-soft);color:var(--bad)}
+    .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .kpi{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;min-width:0;box-shadow:var(--shadow)}
+    .kpi .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .kpi .v{font-size:clamp(19px,2vw,26px);font-weight:900;margin:6px 0 2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+    .kpi .s{font-size:12px;color:var(--muted)}
+    .good{color:var(--good)}.bad{color:var(--bad)}
+    .box{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);min-width:0}
+    .box h3{font-size:15px;display:flex;align-items:center;gap:10px}.box .sub{color:var(--muted);font-size:13px;margin:2px 0 12px}
+    .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue-soft);color:var(--blue-hi);font-size:12px;flex:none}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+    th,td{padding:6px 6px;text-align:right;border-bottom:1px solid var(--divider);white-space:nowrap}
+    th{color:var(--muted);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+    th:first-child,td:first-child{text-align:left}
+    td input{width:100%;min-width:84px;background:var(--inset);border:1px solid var(--border);border-radius:8px;padding:7px 9px;color:var(--text);font:inherit;font-size:13.5px;text-align:right}
+    td:first-child input{text-align:left;min-width:120px}
+    td input:focus{outline:2px solid color-mix(in oklab,var(--blue) 55%,transparent);outline-offset:1px;border-color:var(--blue)}
+    td.net{font-weight:700}
+    tfoot td{font-weight:800;border-top:2px solid var(--border);border-bottom:0}
+    .x{border:1px solid var(--border);background:var(--surface-2);color:var(--muted);border-radius:8px;width:30px;height:30px;cursor:pointer;font:inherit}
+    .x:hover{border-color:var(--bad);color:var(--bad)}
+    .btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+    .btn{border:1px solid var(--border);background:var(--surface-2);color:var(--text);border-radius:10px;padding:8px 14px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+    .btn:hover{border-color:var(--blue)}
+    .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+    .field input{width:100%;background:var(--inset);border:1px solid var(--border);border-radius:10px;padding:9px 11px;color:var(--text);font:inherit;font-size:14px}
+    .hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+    .bars{display:flex;flex-direction:column;gap:10px}
+    .bar-row{display:grid;grid-template-columns:140px 1fr 90px;gap:10px;align-items:center;font-size:13px}
+    .bar-row .lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .track{display:flex;flex-direction:column;gap:3px}
+    .track i{display:block;height:9px;border-radius:99px;min-width:2px}
+    .track .c{background:var(--bad)}.track .p{background:var(--good)}
+    .bar-row b{text-align:right;font-variant-numeric:tabular-nums}
+    .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+    .legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+    .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .how div{background:var(--surface-2);border:1px solid var(--divider);border-radius:10px;padding:12px 14px;font-size:13.5px}
+    .how b{display:block;margin-bottom:4px}
+    .disclaimer{font-size:12.5px;color:var(--muted);background:var(--surface-2);border:1px solid var(--divider);border-radius:12px;padding:12px 14px}
+    .page-foot{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:20px 24px 30px;text-align:center;font-size:12px;letter-spacing:.04em;color:var(--faint);border-top:1px solid var(--divider)}
+    .bar-row .track i{background:var(--blue)}
+    .bar-row .track i.tight{background:var(--bad)}.bar-row .track i.mid{background:var(--warn)}
+    td.res{font-weight:700;text-align:left;white-space:normal;min-width:150px}
+    tr.first td{background:var(--bad-soft)}
+    @media (max-width: 1000px){.kpis{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr}.fields{grid-template-columns:1fr}}
+    @media (max-width: 640px){.wrap{padding:16px 16px 30px}.top{flex-direction:column-reverse}.theme-btn{align-self:flex-end}.verdict{flex-wrap:wrap}.chip-brand{margin:6px 0 0}.bar-row{grid-template-columns:90px 1fr 76px}}
+  </style>
+  <link rel="stylesheet" href="/assets/css/faq-bot.css?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/favicon-192.png">
+<link rel="apple-touch-icon" href="/assets/img/favicon-192.png">
+<link rel="stylesheet" href="/assets/css/search.css">
+<link rel="stylesheet" href="/assets/css/h2.css?v=4">
+<script src="/assets/js/h2.js" defer></script>
+<link rel="stylesheet" href="/assets/css/chrome.css?v=1">
+<link rel="stylesheet" href="/assets/css/header-v2.css?v=5">
+<link rel="stylesheet" href="/assets/css/light-v2.css?v=4">
+<script src="/assets/js/light-v2.js?v=2" defer></script>
+<script src="/assets/js/header-v2.js?v=3" defer></script>
+</head>
+<body class="calc-page">
+<a style="position:absolute;left:8px;top:-60px;background:#1e6fff;color:#fff;padding:10px 14px;border-radius:8px;z-index:99" onfocus="this.style.top='8px'" onblur="this.style.top='-60px'" class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <nav class="crumbs crumbs-inline" aria-label="Breadcrumb"><ol><li><a class="home" href="/">Home</a></li><li aria-current="page">Which account breaks first</li></ol></nav><span class="chip-brand"><i aria-hidden="true"></i>Free tool</span>
+        <h1>Which of your accounts <span>breaks first?</span></h1>
+        <p class="lead">When you trade several accounts, the one with the least room sets the pace for all of them. Enter each account's numbers and see which one reaches a limit first, and after how many losing trades. Runs only in your browser.</p>
+      </div>
+      <a class="nav-search" href="/search.html" data-open-search><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span class="ns-label">Search</span><kbd data-kbd>Ctrl K</kbd></a>
+      <button class="theme-btn" data-theme-toggle aria-label="Switch light or dark theme">☀︎ / ☾</button>
+    </header>
+
+    <main class="main" id="main">
+      <section class="verdict" id="verdict" aria-live="polite"><div class="ic" id="vIc">?</div><div><h2 id="vTitle"></h2><p id="vText"></p></div></section>
+
+      <section class="kpis">
+        <div class="kpi"><div class="k">Breaks first</div><div class="v" id="kFirst"></div><div class="s" id="kFirstS"></div></div>
+        <div class="kpi"><div class="k">Least room today</div><div class="v" id="kRoom"></div><div class="s" id="kRoomS"></div></div>
+        <div class="kpi"><div class="k">Most room today</div><div class="v" id="kMost"></div><div class="s" id="kMostS"></div></div>
+        <div class="kpi"><div class="k">Accounts</div><div class="v" id="kCount"></div><div class="s" id="kCountS"></div></div>
+      </section>
+
+      <section class="box">
+        <h3><span class="n">1</span>One losing trade</h3>
+        <p class="sub">What one losing trade costs you per contract, including commissions. The same trade is assumed in every account, as when you copy one trade across them.</p>
+        <div class="fields">
+          <div class="field"><label for="perC">Loss per contract on a losing trade ($)</label><input id="perC" type="number" min="0" step="any" value="100"><p class="hint">Your usual stop in dollars for one contract, plus costs.</p></div>
+        </div>
+      </section>
+
+      <section class="box">
+        <h3><span class="n">2</span>Your accounts</h3>
+        <p class="sub">One row per account. "Fails at" = the balance where the account breaks its rules today (if it trails, enter where it is now). Daily loss limit: leave 0 if the account has none.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Account</th><th>Balance now</th><th>Fails at</th><th>Daily loss limit</th><th>Lost today</th><th>Contracts</th><th>Limit reached on</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <div class="btns"><button class="btn" id="addBtn" type="button">+ Add account</button><button class="btn" id="exampleBtn" type="button">Load example</button><button class="btn" id="clearBtn" type="button">Clear all</button></div>
+      </section>
+
+      <section class="box">
+        <h3>Losing trades until a limit, per account</h3>
+        <p class="sub">Shorter bar = less room. Counted for today: whichever comes first, the daily loss limit or the fail level.</p>
+        <div class="bars" id="bars"></div>
+      </section>
+
+      <section class="box">
+        <h3>How to read it</h3>
+        <div class="how">
+          <div><b>The tightest account sets the pace</b>Copying the same trade into every account means every account takes the same number of losses. The one with the least room is the one that breaks.</div>
+          <div><b>Size changes the order</b>An account trading more contracts uses its room faster. A big account at double size can break before a small one.</div>
+          <div><b>Daily limit or fail level</b>On a quiet day the daily limit usually comes first. Near the fail level, the fail level does. The page counts whichever is closer today.</div>
+        </div>
+      </section>
+
+      <section class="box"><h3>Keep an eye on it as you trade</h3><p class="sub" style="margin:4px 0 0">This page forgets everything when you close it. In MGE Labs, Payout Guard tracks each account inside NinjaTrader 8 and warns you as you approach the limits you set. <a href="/labs.html">See MGE Labs &rarr;</a></p></section>
+
+      <section class="disclaimer"><strong>Planning tool only.</strong> The result comes only from the numbers you enter. It does not know your firm's rules: how a limit is measured (end of day, during the trade, trailing) differs by firm and changes often, so check your own account rules. It says nothing about whether any trade will win or lose. Trading futures involves substantial risk of loss. Not financial advice.</section>
+    </main>
+  </div>
+
+  <footer class="page-foot">Calculations run 100% locally in your browser. No data ever leaves your device.</footer>
+<script>
+const $ = (id) => document.getElementById(id);
+const money = (x) => (x < 0 ? '-$' : '$') + Math.abs(x).toLocaleString(undefined, { maximumFractionDigits: 0 });
+const num = (el) => { const v = parseFloat(el.value); return isFinite(v) && v > 0 ? v : 0; };
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const LABELS = ['Account name', 'Balance now', 'Fails at', 'Daily loss limit', 'Lost today', 'Contracts'];
+const EXAMPLE = [
+  ['Eval A', 50600, 48000, 1000, 0, 2],
+  ['Eval B', 48800, 48000, 1000, 0, 2],
+  ['Funded C', 52400, 50100, 1250, 400, 3],
+  ['Funded D', 101800, 99000, 2000, 0, 4],
+];
+
+function addRow(r = ['Account ' + ($('rows').children.length + 1), 0, 0, 0, 0, 1]) {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td><input aria-label="Account name" value="${esc(r[0])}" maxlength="30"></td>` +
+    [1, 2, 3, 4, 5].map((i) => `<td><input type="number" min="0" step="${i === 5 ? 1 : 'any'}" value="${r[i]}" aria-label="${LABELS[i]}"></td>`).join('') +
+    `<td class="res"></td><td><button class="x" type="button" aria-label="Remove account">✕</button></td>`;
+  tr.querySelectorAll('input').forEach((el) => el.addEventListener('input', calculate));
+  tr.querySelector('.x').addEventListener('click', () => { tr.remove(); calculate(); });
+  $('rows').appendChild(tr);
+}
+
+function setVerdict(cls, icon, title, text) { $('verdict').className = 'verdict ' + cls; $('vIc').textContent = icon; $('vTitle').textContent = title; $('vText').textContent = text; }
+const tradesTxt = (n) => n === 0 ? 'already at a limit' : `losing trade no. ${n}`;
+
+function calculate() {
+  const perC = num($('perC'));
+  const rows = [...$('rows').children].map((tr) => {
+    const ins = tr.querySelectorAll('input');
+    const a = { tr, name: ins[0].value || 'Account', bal: num(ins[1]), fail: num(ins[2]), day: num(ins[3]), lost: num(ins[4]), ct: num(ins[5]) };
+    a.roomFloor = a.bal - a.fail;
+    a.roomDay = a.day > 0 ? a.day - a.lost : Infinity;
+    a.room = Math.min(a.roomFloor, a.roomDay);
+    a.which = a.roomDay < a.roomFloor ? 'daily limit' : 'fail level';
+    a.loss = a.ct * perC;
+    a.ok = a.bal > 0 && a.ct > 0 && perC > 0;
+    a.n = !a.ok ? null : a.room <= 0 ? 0 : Math.ceil(a.room / a.loss);
+    const cell = tr.querySelector('td.res');
+    cell.textContent = a.n === null ? '–' : a.n === 0 ? `At its ${a.which}` : `${tradesTxt(a.n)} (${a.which})`;
+    cell.className = 'res ' + (a.n === null ? '' : a.n <= 1 ? 'bad' : '');
+    return a;
+  });
+  const valid = rows.filter((a) => a.n !== null);
+  rows.forEach((a) => a.tr.classList.remove('first'));
+  $('kCount').textContent = rows.length;
+  $('kCountS').textContent = valid.length === rows.length ? 'all counted' : `${rows.length - valid.length} missing numbers`;
+  if (!valid.length) {
+    ['kFirst', 'kRoom', 'kMost'].forEach((k) => $(k).textContent = '–'); ['kFirstS', 'kRoomS', 'kMostS'].forEach((k) => $(k).textContent = '');
+    $('bars').innerHTML = '<p class="sub">Enter a balance, contracts and a loss per contract to see it here.</p>';
+    setVerdict('', '?', 'Enter your accounts to see which breaks first', 'Use “Load example” to see how it works.');
+    return;
+  }
+  const minN = Math.min(...valid.map((a) => a.n)), maxN = Math.max(...valid.map((a) => a.n));
+  const firsts = valid.filter((a) => a.n === minN), most = valid.find((a) => a.n === maxN);
+  firsts.forEach((a) => a.tr.classList.add('first'));
+  const tight = firsts.reduce((p, a) => a.room < p.room ? a : p, firsts[0]);
+  $('kFirst').textContent = firsts.length > 1 ? `${firsts.length} accounts` : tight.name;
+  $('kFirstS').textContent = minN === 0 ? 'already at a limit' : `limit on ${tradesTxt(minN)}`;
+  $('kRoom').textContent = money(Math.max(0, tight.room));
+  $('kRoomS').textContent = `${tight.name}, before its ${tight.which}`;
+  $('kMost').textContent = maxN === 0 ? '–' : `${maxN} losses`;
+  $('kMostS').textContent = `${most.name}`;
+
+  const scale = Math.max(1, maxN);
+  $('bars').innerHTML = rows.map((a) => {
+    if (a.n === null) return `<div class="bar-row"><span class="lbl" title="${esc(a.name)}">${esc(a.name)}</span><div class="track"></div><b>–</b></div>`;
+    const cls = a.n === minN ? 'tight' : a.n <= minN + 1 ? 'mid' : '';
+    return `<div class="bar-row"><span class="lbl" title="${esc(a.name)}">${esc(a.name)}</span><div class="track"><i class="${cls}" style="width:${(100 * Math.max(a.n, 0.05) / scale).toFixed(1)}%"></i></div><b>${a.n}</b></div>`;
+  }).join('');
+
+  const names = firsts.map((a) => a.name).join(', ');
+  if (minN === 0) setVerdict('breach', '✕', `${names} ${firsts.length > 1 ? 'are' : 'is'} already at a limit`, 'With these numbers there is no room left today. Check the account rules before the next trade.');
+  else if (valid.length === 1) setVerdict('', '1', `${tight.name} reaches its ${tight.which} on ${tradesTxt(minN)}`, 'Add your other accounts to see which one breaks first.');
+  else setVerdict(minN <= 2 ? 'breach' : '', '!', `${firsts.length > 1 ? names + ' break' : tight.name + ' breaks'} first: ${tradesTxt(minN)}`,
+    `If you take the same losing trades in every account, ${firsts.length > 1 ? 'these accounts reach' : 'this account reaches'} a limit first. ${maxN > minN ? `${most.name} could take ${maxN}. The account with the least room decides for all of them.` : 'All accounts have the same room.'}`);
+}
+
+function load(rows) { $('rows').innerHTML = ''; rows.forEach(addRow); calculate(); }
+$('addBtn').addEventListener('click', () => { addRow(); calculate(); });
+$('exampleBtn').addEventListener('click', () => { $('perC').value = 100; load(EXAMPLE); });
+$('clearBtn').addEventListener('click', () => { load([['Account 1', 0, 0, 0, 0, 1]]); });
+$('perC').addEventListener('input', calculate);
+(function(){ const KEY='mgequant-theme'; const btn = document.querySelector('[data-theme-toggle]'); const root = document.documentElement; let theme; try { theme = localStorage.getItem(KEY); } catch(e) {} theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); root.setAttribute('data-theme', theme); btn.addEventListener('click', () => { theme = theme === 'dark' ? 'light' : 'dark'; root.setAttribute('data-theme', theme); try { localStorage.setItem(KEY, theme); } catch(e) {} }); })();
+load(EXAMPLE);
+</script>
+<script src="/assets/js/faq-bot.js?v=7" defer></script>
+<script src="/assets/js/search.js" defer></script>
+</body>
+</html>

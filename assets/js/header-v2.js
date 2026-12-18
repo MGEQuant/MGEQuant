@@ -7,7 +7,7 @@
     var groups = {
       'research.html': /\/DevelopmentLogs\//.test(here) || hf === 'research.html',
       'in-action.html': hf === 'in-action.html',
-      'mgequant-propfirm-calculator.html': /^(mgequant-propfirm-calculator|win-rate-calculator|real-earnings-calculator|apex-250k)\.html$/.test(hf)
+      'mgequant-propfirm-calculator.html': /^(mgequant-propfirm-calculator|win-rate-calculator|real-earnings-calculator|account-room-calculator|apex-250k)\.html$/.test(hf)
     };
     [].forEach.call(document.querySelectorAll('.site-nav .links a'), function (a) {
       var raw = a.getAttribute('href') || '';
