@@ -837,6 +837,7 @@
       </div>
       <h3 class="shelf-sub">From the weekly notes: what failed</h3>
       <ul class="shelf-notes">
+        <li class="panel nt-card"><div class="nt-head"><span class="nt-kind">Weekly note</span><time datetime="2026-12-16">Dec 16, 2026</time></div><a href="https://mgequantnotes.substack.com/p/we-tested-a-popular-bar-method-nothing" target="_blank" rel="noopener"><b>We tested a popular bar method. Nothing passed.</b></a><span>A method that labels every bar and reads short sequences of them. Written down first, then tested against random.</span><span class="nt-more" aria-hidden="true">Read on Substack &rarr;</span></li>
         <li class="panel nt-card"><div class="nt-head"><span class="nt-kind">Weekly note</span><time datetime="2026-12-09">Dec 9, 2026</time></div><a href="https://mgequantnotes.substack.com/p/the-estimate-that-was-backwards" target="_blank" rel="noopener"><b>The estimate that was backwards</b></a><span>A buy and sell split we always called an estimate, and the day we finally measured it.</span><span class="nt-more" aria-hidden="true">Read on Substack &rarr;</span></li>
         <li class="panel nt-card"><div class="nt-head"><span class="nt-kind">Weekly note</span><time datetime="2026-11-11">Nov 11, 2026</time></div><a href="https://mgequantnotes.substack.com/p/we-tested-13608-trading-rules-the" target="_blank" rel="noopener"><b>We tested 13,608 trading rules. The best one failed.</b></a><span>Why the winner of a big search is usually the luckiest rule, not the best one.</span><span class="nt-more" aria-hidden="true">Read on Substack &rarr;</span></li>
         <li class="panel nt-card"><div class="nt-head"><span class="nt-kind">Weekly note</span><time datetime="2026-10-14">Oct 14, 2026</time></div><a href="https://mgequantnotes.substack.com/p/our-own-test-had-two-bugs-here-is" target="_blank" rel="noopener"><b>Our own test had two bugs. Here is how we caught them.</b></a><span>A control that beats the real strategy is a warning sign, not a discovery.</span><span class="nt-more" aria-hidden="true">Read on Substack &rarr;</span></li>
@@ -982,11 +983,11 @@
         {% assign devlogs = devlog_all | where_exp: "p", "p.date != nil" %}
         {% assign devlogs = devlogs | sort: "date" | reverse %}
         <ul class="latest">
-          <li><time>Dec 9, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/the-estimate-that-was-backwards" target="_blank" rel="noopener">The estimate that was backwards</a></li>
-          <li><time>Dec 2, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/three-boxes-one-question" target="_blank" rel="noopener">Three boxes, one question</a></li>
           {% for p in devlogs limit: 1 %}
           <li><time>{{ p.date | date: "%b %-d, %Y" }}</time><span class="lt-kind">Dev log</span><a href="{{ p.url }}">{{ p.title }}</a></li>
           {% endfor %}
+          <li><time>Dec 16, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/we-tested-a-popular-bar-method-nothing" target="_blank" rel="noopener">We tested a popular bar method. Nothing passed.</a></li>
+          <li><time>Dec 9, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/the-estimate-that-was-backwards" target="_blank" rel="noopener">The estimate that was backwards</a></li>
         </ul>
         <p style="margin:12px 0 0"><a class="sec-link" href="DevelopmentLogs/">All development logs &rarr;</a></p>
       </div>
@@ -995,10 +996,10 @@
         <p>Research should be documented, not marketed. We show the process: the experiments, the failures and the lessons.</p>
         <div class="why-log" aria-hidden="true">
           <div class="wl-bar"><i></i><i></i><i></i><span>build-log</span></div>
-          <p><em class="wl-n">+ note</em> The estimate that was backwards</p>
-          <p><em class="wl-x">&#10005; failed</em> Kraken VolSqueeze</p>
-          <p><em class="wl-n">+ log</em> Platform, November 2026</p>
-          <p><em class="wl-x">&#10005; failed</em> Deviation Reversal</p>
+          <p><em class="wl-x">&#10005; failed</em> Option positioning levels</p>
+          <p><em class="wl-n">+ note</em> We tested a popular bar method</p>
+          <p><em class="wl-n">+ log</em> Strategies, December 2026</p>
+          <p><em class="wl-x">&#10005; failed</em> Swept level, confirmed turn</p>
           <p class="wl-cur"><em class="wl-ok">&gt; next</em> test, publish, repeat<b></b></p>
         </div>
         <a class="btn btn-ghost" href="Mission%20and%20Vision/">Our mission &rarr;</a>
