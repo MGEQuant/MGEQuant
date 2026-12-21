@@ -2,7 +2,7 @@
 layout: default
 date: "2026-12-17"
 title: "Strategies — December 2026"
-description: "December 2026 strategy log: four ideas tested with the rules written down first (option positioning levels, a swept level with a confirmed turn, an absorption flip, a level poke fade). None passed as an entry rule."
+description: "December 2026 strategy log: six ideas tested with the rules written down first (option positioning levels, head and shoulders, a swept level with a confirmed turn, two indexes disagreeing, an absorption flip, a level poke fade). None passed as an entry rule."
 ---
 
 Strategies and rule sets, whether coded or read by hand. A rule appearing here does not mean it works. Each entry says how far it has been tested.
@@ -19,6 +19,16 @@ One reading held: days that began with a negative overall reading were wider tha
 
 What this does not say: we used end-of-day positions, not live updates during the day, and one common reading (vanna) cannot be tested fairly that way, so it was not tested. A trader who uses these levels as one piece of context is not tested here. The level rule and the last-hour rule are closed as entry rules. We still draw the levels on our own charts, marked untested, and log them on new days going forward, to see whether fresh data agrees with the backtest. Nothing is traded from them. It is the fourth level-based entry rule we have tested and closed.
 
+## December 16 — Head and shoulders: too rare to test fairly
+
+The idea is the classic one: three swing highs with the middle one highest, and a sell when price closes below the line joining the two lows between them, the "neckline". Buys use the mirror shape.
+
+We wrote the shape, the entry, the stop, the target and the bar it had to clear before running anything. This plan also had a gate in front of the result: at least 300 trades, or no result is worked out at all, because a handful of trades can look good or bad by luck alone.
+
+It stopped at the gate. Read strictly, on 5-minute NQ bars starting in New York hours, the shape appeared about once every eight trading days, and only 78 trades came out in six years. So no result was worked out, and this test does not say whether the pattern wins or loses. We checked ten of the shapes by eye to be sure the test found real heads and shoulders; all ten did.
+
+What this does not say: a trader who draws the shape more loosely, or on other timeframes, is not tested here. We did not loosen our reading until enough trades appeared, because choosing the rules after seeing the counts is fitting them to the data. This reading is closed, and nothing was built from it. We still mark the shape on our own charts, labelled untested.
+
 ## December 15 — Swept level, confirmed turn: the signal did no better than a random direction
 
 The idea is a common one: price runs through an earlier swing high or low, snaps back, and the turn is treated as confirmed once price closes back through the start of the move that made the extreme. Some traders enter at that confirmation. Others wait for the first pullback and enter when it turns.
@@ -28,6 +38,16 @@ We wrote one mechanical reading of it down before running anything, together wit
 Both versions failed on several years of NQ. Entering at the confirmation: about 2,400 trades, average -0.06 R after costs, no positive year. Waiting for the pullback: about 1,900 trades, average -0.08 R, one positive year. Each came out slightly below the random-direction control, so the direction the pattern gives added nothing in this form. Waiting for the pullback did not help.
 
 What this does not say: it tests our mechanical reading only. A trader who chooses which sweeps to take by reading the wider context is not tested here, and cannot be by this method. It is the third rule of this family, fading a run through a level, that we have tested on NQ and closed. This rule set is closed, and nothing was built from it.
+
+## December 14 — Two indexes disagreeing: three trades in six years
+
+The idea comes from a model shared online with a claimed 80% win rate: when one stock index makes a new low and another does not, buy the stronger one after it pulls back into a recent gap, with the day's high as the target. Sells use the mirror.
+
+We wrote one mechanical reading of the model, and the bar it had to clear, before running anything, on NQ and ES. The original also watches the Dow, which we did not have years of data for.
+
+Each step makes sense on its own, but together they almost never line up: six complete setups in about six years, and only three trades filled. Three trades cannot confirm or reject an 80% win rate, so the verdict is not enough to judge, and no pass.
+
+What this does not say: the original trader takes a trade on most of the days shown, so in practice several steps are applied by judgment. That judgment is not tested here, and a rules test cannot test it. We did not drop steps until enough trades appeared. This reading is closed, and nothing was built from it.
 
 ## December 14 — Absorption flip: two readings, neither passed
 
