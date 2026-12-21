@@ -2,7 +2,7 @@
 layout: default
 date: "2026-12-17"
 title: "Strategies — December 2026"
-description: "December 2026 strategy log: six ideas tested with the rules written down first (option positioning levels, head and shoulders, a swept level with a confirmed turn, two indexes disagreeing, an absorption flip, a level poke fade). None passed as an entry rule."
+description: "December 2026 strategy log: seven ideas tested with the rules written down first (option positioning levels, head and shoulders, a swept level with a confirmed turn, two indexes disagreeing, an absorption flip, an opening range breakout, a level poke fade). None passed as an entry rule."
 ---
 
 Strategies and rule sets, whether coded or read by hand. A rule appearing here does not mean it works. Each entry says how far it has been tested.
@@ -60,6 +60,16 @@ Reading 1, entering as soon as price returned to the zone: 330 trades on several
 Reading 2, waiting for a second heavy bar at the zone that confirmed the turn, also written down before its run: only 35 trades in six years, about one every two months. The average was positive, but with so few trades the honest range runs from clearly losing to clearly winning, and random directions at the same moments earned about half of it. Too few trades to judge, so no pass.
 
 What this does not say: we tested with one-minute bars, which show how much traded, not who was buying or selling. A trader reading the actual order flow is not tested here. The idea is closed on this data, and nothing was built from it.
+
+## December 13 — Opening range breakout, held to the close: the closest call so far, still no pass
+
+The idea is one of the best known: mark the high and low of the first 15 minutes of the New York session. Take the first close outside that range in its direction, put the stop on the other side of the range, and hold to the close. The version we were given was described as the best of several that had been tried, so part of its old result may come from that choice.
+
+We wrote the rules and the bar they had to clear before running anything: a positive average after fees and slippage, a 95% range above zero, most years positive, the newest year not negative, enough trades to tell, and a better result than the same trades taken in a random direction.
+
+It came closer than anything we have tested. On NQ and ES the average was positive after costs, about +0.08 R on NQ and +0.06 R on ES over more than 1,200 trades each, with most years positive. It still failed. On NQ a random direction held the same way also made money, because the market rose over these years and a wide stop held to the close rides that rise; the breakout direction did not clearly beat it. On ES it beat random directions, but the range of likely results still included zero. And 2026, the newest year, was negative on both, including the micro contracts. We then ran the same rules, unchanged, on gold and crude oil: both lost a little on average after costs.
+
+What this does not say: it tests this one version. A trader who skips some days by reading the wider context is not tested here. One practical point came out too: the first 15 minutes on NQ are often wide, so on most days a fixed small dollar risk per trade cannot be kept, even with one micro contract. The rule set is closed on all eight markets tested, and nothing was built from it.
 
 ## December 13 — Level poke fade: fading a quick poke past a key level lost on NQ and ES
 
