@@ -415,7 +415,7 @@ section { padding: 64px 0 12px; }
   background: linear-gradient(160deg, #121b2b 0%, #070b14 100%); border-bottom: 2px solid var(--m-acc); }
 #failed .nt-kind { font: 700 .7rem ui-monospace, Menlo, Consolas, monospace; letter-spacing: .14em; text-transform: uppercase; color: #8cc6ff; }
 #failed .nt-head time { color: #c3ccd8 !important; font-size: .8rem !important; }
-#failed .shelf-notes li.nt-card:first-child .nt-kind::after { content: "Latest"; margin-left: 8px; padding: 2px 8px; border-radius: 999px; letter-spacing: .06em;
+#failed .shelf-notes li.nt-card:first-child .nt-kind::after { content: "Latest test"; margin-left: 8px; padding: 2px 8px; border-radius: 999px; letter-spacing: .06em;
   color: #fff; background: linear-gradient(180deg, #4d9bff, #1668dc); box-shadow: 0 0 10px rgba(59, 139, 255, .6); }
 #failed .nt-card > a { padding: 14px 18px 0; color: var(--text) !important; text-decoration: none !important; font-size: 1.08rem; line-height: 1.35; }
 #failed .nt-card > a::after { content: ""; position: absolute; inset: 0; }
