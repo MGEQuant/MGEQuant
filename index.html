@@ -987,11 +987,22 @@
         {% assign devlogs = devlog_all | where_exp: "p", "p.date != nil" %}
         {% assign devlogs = devlogs | sort: "date" | reverse %}
         <ul class="latest">
-          {% for p in devlogs limit: 1 %}
-          <li><time>{{ p.date | date: "%b %-d, %Y" }}</time><span class="lt-kind">Dev log</span><a href="{{ p.url }}">{{ p.title }}</a></li>
+          {%- comment -%} Weekly notes, newest first, one per line: YYYYMMDD|link|title. The newest dev log is placed among them by date. {%- endcomment -%}
+          {% capture week_notes %}20261230|https://mgequantnotes.substack.com/p/the-plan-you-wrote-before-you-knew|The plan you wrote before you knew how it ended
+20261223|https://mgequantnotes.substack.com/p/does-the-last-90-minutes-tell-you|Does the last 90 minutes tell you the next?{% endcapture %}
+          {% assign week_notes = week_notes | strip | newline_to_br | strip_newlines | split: "<br />" %}
+          {% assign dl = devlogs | first %}
+          {% assign dl_num = dl.date | date: "%Y%m%d" | plus: 0 %}
+          {% assign dl_done = false %}
+          {% capture dl_item %}<li><time>{{ dl.date | date: "%b %-d, %Y" }}</time><span class="lt-kind">Dev log</span><a href="{{ dl.url }}">{{ dl.title }}</a></li>{% endcapture %}
+          {% for n in week_notes %}
+          {% assign f = n | split: "|" %}
+          {% assign n_num = f[0] | plus: 0 %}
+          {% if dl_done == false and dl_num >= n_num %}{{ dl_item }}{% assign dl_done = true %}{% endif %}
+          {% assign n_day = f[0] | slice: 0, 4 | append: "-" %}{% assign n_mm = f[0] | slice: 4, 2 %}{% assign n_dd = f[0] | slice: 6, 2 %}{% assign n_day = n_day | append: n_mm | append: "-" | append: n_dd %}
+          <li><time>{{ n_day | date: "%b %-d, %Y" }}</time><span class="lt-kind">Weekly note</span><a href="{{ f[1] }}" target="_blank" rel="noopener">{{ f[2] }}</a></li>
           {% endfor %}
-          <li><time>Dec 30, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/the-plan-you-wrote-before-you-knew" target="_blank" rel="noopener">The plan you wrote before you knew how it ended</a></li>
-          <li><time>Dec 23, 2026</time><span class="lt-kind">Weekly note</span><a href="https://mgequantnotes.substack.com/p/does-the-last-90-minutes-tell-you" target="_blank" rel="noopener">Does the last 90 minutes tell you the next?</a></li>
+          {% if dl_done == false %}{{ dl_item }}{% endif %}
         </ul>
         <p style="margin:12px 0 0"><a class="sec-link" href="DevelopmentLogs/">All development logs &rarr;</a></p>
       </div>
